@@ -1,0 +1,53 @@
+{
+  "tag": "SSO",
+  "nodes": [
+    {
+      "id": "sso_root",
+      "name": "Пробуждение Орды",
+      "desc": "Хан Орды собирает курултай в Якутске. Мы больше не кочевники — мы сила, с которой придётся считаться.",
+      "x": 0, "y": 0, "cost_days": 70,
+      "prerequisites": [],
+      "effects": { "stability": 10, "political_power": 20 }
+    },
+    {
+      "id": "tribal_council",
+      "name": "Совет Старейшин",
+      "desc": "Возрождение традиционного управления. Шаманы и старейшины получают место в парламенте.",
+      "x": -2, "y": 2, "cost_days": 90,
+      "prerequisites": ["sso_root"],
+      "effects": { "stability": 15, "political_power": 30 }
+    },
+    {
+      "id": "resource_extraction",
+      "name": "Алмазы и Золото",
+      "desc": "Якутские недра богаты. Мы начинаем промышленную добычу, продавая ресурсы на чёрный рынок.",
+      "x": 2, "y": 2, "cost_days": 100,
+      "prerequisites": ["sso_root"],
+      "effects": { "money": 2000, "civilian_factory": 2 }
+    },
+    {
+      "id": "steppe_diplomacy",
+      "name": "Дипломатия Степи",
+      "desc": "Мы не лезем в дела русских. Но если они полезут к нам — мы покажем, что такое суровая зима.",
+      "x": 0, "y": 4, "cost_days": 120,
+      "prerequisites": ["tribal_council", "resource_extraction"],
+      "effects": { "relations_all": 10, "war_support": 10 }
+    },
+    {
+      "id": "modernize_horde",
+      "name": "Модернизация Орды",
+      "desc": "Кочевники на снегоходах и квадроциклах. Армия ССО получает современное снаряжение.",
+      "x": -2, "y": 6, "cost_days": 150,
+      "prerequisites": ["steppe_diplomacy"],
+      "effects": { "army_experience": 100, "military_factory": 2 }
+    },
+    {
+      "id": "great_steppe_ambition",
+      "name": "Амбиции Великой Степи",
+      "desc": "Хан Орды смотрит на карту. Сибирь должна быть единой — под нашим скипетром.",
+      "x": 2, "y": 6, "cost_days": 180,
+      "prerequisites": ["steppe_diplomacy"],
+      "effects": { "war_support": 20, "claims_on_Siberia": true }
+    }
+  ]
+}

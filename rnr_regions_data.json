@@ -1,0 +1,3530 @@
+[
+  {
+    "id": 0,
+    "name": "Gomel",
+    "name_ru": "Гомельская область",
+    "country": "Belarus",
+    "iso_code": "BY",
+    "type": "Voblasts'",
+    "area_km2": 46688.07,
+    "center": {
+      "lat": 52.1969,
+      "lon": 29.5189
+    },
+    "owner": "Belarus"
+  },
+  {
+    "id": 1,
+    "name": "Brest",
+    "name_ru": "Брестская область",
+    "country": "Belarus",
+    "iso_code": "BY",
+    "type": "Voblasts'",
+    "area_km2": 40723.0,
+    "center": {
+      "lat": 52.4289,
+      "lon": 25.3826
+    },
+    "owner": "Belarus"
+  },
+  {
+    "id": 2,
+    "name": "East Kazakhstan",
+    "name_ru": "Восточно-Казахстанская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 295282.5,
+    "center": {
+      "lat": 48.3405,
+      "lon": 81.9768
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 3,
+    "name": "Almaty",
+    "name_ru": "Алматинская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 215702.78,
+    "center": {
+      "lat": 45.0707,
+      "lon": 78.2246
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 4,
+    "name": "Vitebsk",
+    "name_ru": "Витебская область",
+    "country": "Belarus",
+    "iso_code": "BY",
+    "type": "Voblasts'",
+    "area_km2": 44047.92,
+    "center": {
+      "lat": 55.3073,
+      "lon": 28.6747
+    },
+    "owner": "Belarus"
+  },
+  {
+    "id": 5,
+    "name": "Utenos",
+    "name_ru": "Утенский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 9154.49,
+    "center": {
+      "lat": 55.5267,
+      "lon": 25.622
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 6,
+    "name": "Vilniaus",
+    "name_ru": "Вильнюсский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 15144.83,
+    "center": {
+      "lat": 54.7338,
+      "lon": 25.1588
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 7,
+    "name": "Grodno",
+    "name_ru": "Гродненская область",
+    "country": "Belarus",
+    "iso_code": "BY",
+    "type": "Voblasts'",
+    "area_km2": 34306.44,
+    "center": {
+      "lat": 53.4855,
+      "lon": 25.0839
+    },
+    "owner": "Belarus"
+  },
+  {
+    "id": 8,
+    "name": "Alytaus",
+    "name_ru": "Алитусский район",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 6039.11,
+    "center": {
+      "lat": 54.2544,
+      "lon": 24.167
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 9,
+    "name": "Gorno-Altay",
+    "name_ru": "Республика Алтай",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 89878.77,
+    "center": {
+      "lat": 50.9782,
+      "lon": 86.937
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 10,
+    "name": "Viljandi",
+    "name_ru": "Вильяндимаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 4343.63,
+    "center": {
+      "lat": 58.3005,
+      "lon": 25.5603
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 11,
+    "name": "Rujienas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 525.85,
+    "center": {
+      "lat": 57.8851,
+      "lon": 25.2607
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 12,
+    "name": "Mazsalacas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 561.44,
+    "center": {
+      "lat": 57.9137,
+      "lon": 25.0276
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 13,
+    "name": "Pärnu",
+    "name_ru": "Пярнумаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 7424.09,
+    "center": {
+      "lat": 58.1294,
+      "lon": 23.9802
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 14,
+    "name": "Alojas",
+    "name_ru": "Алойский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 980.6,
+    "center": {
+      "lat": 57.8074,
+      "lon": 24.8231
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 15,
+    "name": "Valga",
+    "name_ru": "Валгамаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 3135.69,
+    "center": {
+      "lat": 57.9402,
+      "lon": 26.0733
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 16,
+    "name": "Nauksenu",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 474.8,
+    "center": {
+      "lat": 57.926,
+      "lon": 25.4406
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 17,
+    "name": "Salacgrivas",
+    "name_ru": "Салацгривский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 979.27,
+    "center": {
+      "lat": 57.746,
+      "lon": 24.41
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 18,
+    "name": "Võru",
+    "name_ru": "Вырумаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 2589.3,
+    "center": {
+      "lat": 57.7735,
+      "lon": 26.9602
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 19,
+    "name": "Apes",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 680.7,
+    "center": {
+      "lat": 57.4556,
+      "lon": 26.4999
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 20,
+    "name": "Valkas",
+    "name_ru": "Валка",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1877.02,
+    "center": {
+      "lat": 57.6587,
+      "lon": 26.0635
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 21,
+    "name": "Aluksne",
+    "name_ru": "Алуксненский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 2191.68,
+    "center": {
+      "lat": 57.4151,
+      "lon": 27.1693
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 22,
+    "name": "Pskov",
+    "name_ru": "Псковская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 62203.27,
+    "center": {
+      "lat": 57.2449,
+      "lon": 29.1229
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 23,
+    "name": "Vilakas",
+    "name_ru": "Вилякский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 749.26,
+    "center": {
+      "lat": 57.1775,
+      "lon": 27.6287
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 24,
+    "name": "Baltinavas",
+    "name_ru": "Балтинавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 323.04,
+    "center": {
+      "lat": 56.924,
+      "lon": 27.6041
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 25,
+    "name": "Karsavas",
+    "name_ru": "Карсавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 737.55,
+    "center": {
+      "lat": 56.7645,
+      "lon": 27.6287
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 26,
+    "name": "Ciblas",
+    "name_ru": "Циблский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 758.32,
+    "center": {
+      "lat": 56.6132,
+      "lon": 27.8618
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 27,
+    "name": "Ludzas",
+    "name_ru": "Лудзенский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1371.82,
+    "center": {
+      "lat": 56.4059,
+      "lon": 27.796
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 28,
+    "name": "Zilupes",
+    "name_ru": "Зилупский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 571.74,
+    "center": {
+      "lat": 56.3391,
+      "lon": 28.1072
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 29,
+    "name": "Panevezio",
+    "name_ru": "Паневежский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 9810.66,
+    "center": {
+      "lat": 56.0725,
+      "lon": 24.9143
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 30,
+    "name": "Neretas",
+    "name_ru": "Неретский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 923.78,
+    "center": {
+      "lat": 56.3246,
+      "lon": 25.1056
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 31,
+    "name": "Viesites",
+    "name_ru": "Виеситский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 739.04,
+    "center": {
+      "lat": 56.2901,
+      "lon": 25.5306
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 32,
+    "name": "Vecumnieku",
+    "name_ru": "Вецумниекский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1449.96,
+    "center": {
+      "lat": 56.4823,
+      "lon": 24.6268
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 33,
+    "name": "Telšiai",
+    "name_ru": "Тельшяйский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 4990.91,
+    "center": {
+      "lat": 56.0398,
+      "lon": 22.1086
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 34,
+    "name": "Saldus",
+    "name_ru": "Салдусский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 2648.65,
+    "center": {
+      "lat": 56.6408,
+      "lon": 22.4024
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 35,
+    "name": "Klaipedos",
+    "name_ru": "Клайпедский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 8410.44,
+    "center": {
+      "lat": 55.6254,
+      "lon": 21.3879
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 36,
+    "name": "Rucavas",
+    "name_ru": "Руцавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 750.65,
+    "center": {
+      "lat": 56.2259,
+      "lon": 21.2115
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 37,
+    "name": "Priekules",
+    "name_ru": "Приекульский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 618.38,
+    "center": {
+      "lat": 56.4189,
+      "lon": 21.555
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 38,
+    "name": "Vainodes",
+    "name_ru": "Вайнёдский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 420.14,
+    "center": {
+      "lat": 56.432,
+      "lon": 21.8331
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 39,
+    "name": "Šiauliai",
+    "name_ru": "Шяуляйский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 7500.61,
+    "center": {
+      "lat": 55.9585,
+      "lon": 23.2677
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 40,
+    "name": "Auces",
+    "name_ru": "Ауцский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 713.15,
+    "center": {
+      "lat": 56.4782,
+      "lon": 22.9664
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 41,
+    "name": "Bauska",
+    "name_ru": "Бауский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 843.34,
+    "center": {
+      "lat": 56.4223,
+      "lon": 24.269
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 42,
+    "name": "Tervetes",
+    "name_ru": "Терветский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 335.49,
+    "center": {
+      "lat": 56.425,
+      "lon": 23.314
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 43,
+    "name": "Jelgava",
+    "name_ru": "Елгава",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1779.58,
+    "center": {
+      "lat": 56.4939,
+      "lon": 23.6461
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 44,
+    "name": "Rundales",
+    "name_ru": "Рундальский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 309.86,
+    "center": {
+      "lat": 56.4087,
+      "lon": 23.9643
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 45,
+    "name": "Aknistes",
+    "name_ru": "Акнистский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 376.9,
+    "center": {
+      "lat": 56.1592,
+      "lon": 25.7883
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 46,
+    "name": "Ilukstes",
+    "name_ru": "Илукстский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1141.28,
+    "center": {
+      "lat": 55.9997,
+      "lon": 26.1768
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 47,
+    "name": "Daugavpils",
+    "name_ru": "Даугавпилс",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 2061.45,
+    "center": {
+      "lat": 56.043,
+      "lon": 26.589
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 48,
+    "name": "Krasnodar",
+    "name_ru": "Краснодарский край",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Kray",
+    "area_km2": 84389.18,
+    "center": {
+      "lat": 45.8397,
+      "lon": 39.4688
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 49,
+    "name": "Karachay-Cherkess",
+    "name_ru": "Карачаево-Черкесия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 15145.68,
+    "center": {
+      "lat": 43.7073,
+      "lon": 41.6866
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 50,
+    "name": "Kabardin-Balkar",
+    "name_ru": "Кабардино-Балкария",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 13385.88,
+    "center": {
+      "lat": 43.3757,
+      "lon": 43.3982
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 51,
+    "name": "North Ossetia",
+    "name_ru": "Республика Северная Осетия-Алания",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 11654.51,
+    "center": {
+      "lat": 42.9969,
+      "lon": 44.1653
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 52,
+    "name": "Ingush",
+    "name_ru": "Ингушетия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 4627.47,
+    "center": {
+      "lat": 43.3661,
+      "lon": 44.8468
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 53,
+    "name": "Chechnya",
+    "name_ru": "Чечня",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 16539.22,
+    "center": {
+      "lat": 43.2153,
+      "lon": 45.757
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 54,
+    "name": "Dagestan",
+    "name_ru": "Дагестан",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 66154.57,
+    "center": {
+      "lat": 42.36,
+      "lon": 47.1424
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 55,
+    "name": "Zhambyl",
+    "name_ru": "Жамбылская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 116245.11,
+    "center": {
+      "lat": 44.3152,
+      "lon": 72.4888
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 56,
+    "name": "South Kazakhstan",
+    "name_ru": "Туркестанская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 132013.96,
+    "center": {
+      "lat": 42.7187,
+      "lon": 68.7533
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 57,
+    "name": "Marijampoles",
+    "name_ru": "Мариямпольский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 5663.9,
+    "center": {
+      "lat": 54.6829,
+      "lon": 23.1751
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 58,
+    "name": "Murmansk",
+    "name_ru": "Мурманская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 465451.39,
+    "center": {
+      "lat": 67.9609,
+      "lon": 34.3212
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 59,
+    "name": "Karelia",
+    "name_ru": "Карелия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 157850.35,
+    "center": {
+      "lat": 63.5295,
+      "lon": 33.1446
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 60,
+    "name": "Leningrad",
+    "name_ru": "Ленинградская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 85294.76,
+    "center": {
+      "lat": 59.9905,
+      "lon": 32.7736
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 61,
+    "name": "Dagdas",
+    "name_ru": "Дагдский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1230.18,
+    "center": {
+      "lat": 56.1183,
+      "lon": 27.6246
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 62,
+    "name": "Kraslavas",
+    "name_ru": "Краславский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1255.13,
+    "center": {
+      "lat": 55.9319,
+      "lon": 27.3415
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 63,
+    "name": "Kaliningrad",
+    "name_ru": "Калининградская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 14189.3,
+    "center": {
+      "lat": 54.6636,
+      "lon": 21.2287
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 64,
+    "name": "Taurages",
+    "name_ru": "Таурагский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 5508.29,
+    "center": {
+      "lat": 55.2657,
+      "lon": 22.6458
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 65,
+    "name": "Smolensk",
+    "name_ru": "Смоленская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 57036.15,
+    "center": {
+      "lat": 54.6726,
+      "lon": 33.0803
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 66,
+    "name": "Mogilev",
+    "name_ru": "Могилёвская область",
+    "country": "Belarus",
+    "iso_code": "BY",
+    "type": "Voblasts'",
+    "area_km2": 38805.78,
+    "center": {
+      "lat": 53.8241,
+      "lon": 30.4041
+    },
+    "owner": "Belarus"
+  },
+  {
+    "id": 67,
+    "name": "Bryansk",
+    "name_ru": "Брянская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 43096.75,
+    "center": {
+      "lat": 53.0868,
+      "lon": 33.2803
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 68,
+    "name": "Kursk",
+    "name_ru": "Курская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 33479.36,
+    "center": {
+      "lat": 51.7358,
+      "lon": 36.2921
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 69,
+    "name": "Belgorod",
+    "name_ru": "Белгородская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 32585.96,
+    "center": {
+      "lat": 50.8757,
+      "lon": 37.277
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 70,
+    "name": "Voronezh",
+    "name_ru": "Воронежская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 61796.95,
+    "center": {
+      "lat": 50.7774,
+      "lon": 40.5223
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 71,
+    "name": "Rostov",
+    "name_ru": "Ростовская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 119125.61,
+    "center": {
+      "lat": 47.9913,
+      "lon": 41.2613
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 72,
+    "name": "Buryat",
+    "name_ru": "Бурятия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 543466.57,
+    "center": {
+      "lat": 52.9061,
+      "lon": 109.341
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 73,
+    "name": "Tuva",
+    "name_ru": "Тыва",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 176935.87,
+    "center": {
+      "lat": 51.6051,
+      "lon": 93.9927
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 74,
+    "name": "Chita",
+    "name_ru": "Забайкальский край",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 453452.0,
+    "center": {
+      "lat": 52.159,
+      "lon": 116.559
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 75,
+    "name": "Amur",
+    "name_ru": "Амурская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 510671.05,
+    "center": {
+      "lat": 52.9236,
+      "lon": 128.354
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 76,
+    "name": "Yevrey",
+    "name_ru": "Еврейская автономная область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Avtonomnaya Oblast",
+    "area_km2": 42965.27,
+    "center": {
+      "lat": 48.64,
+      "lon": 132.758
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 77,
+    "name": "Khabarovsk",
+    "name_ru": "Хабаровский край",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Kray",
+    "area_km2": 805976.12,
+    "center": {
+      "lat": 57.0232,
+      "lon": 135.443
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 78,
+    "name": "Primor'ye",
+    "name_ru": "Приморский край",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Kray",
+    "area_km2": 255094.14,
+    "center": {
+      "lat": 44.8622,
+      "lon": 134.594
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 79,
+    "name": "Mangghystau",
+    "name_ru": "Мангистауская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 170764.75,
+    "center": {
+      "lat": 44.0351,
+      "lon": 53.8538
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 80,
+    "name": "Qyzylorda",
+    "name_ru": "Кызылординская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 239808.86,
+    "center": {
+      "lat": 44.6012,
+      "lon": 63.6151
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 81,
+    "name": "Aqtöbe",
+    "name_ru": "Актюбинская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 292414.57,
+    "center": {
+      "lat": 48.0288,
+      "lon": 58.9373
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 82,
+    "name": "North Kazakhstan",
+    "name_ru": "Северо-Казахстанская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 101699.83,
+    "center": {
+      "lat": 54.4528,
+      "lon": 69.0682
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 83,
+    "name": "Tyumen'",
+    "name_ru": "Тюменская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 183671.51,
+    "center": {
+      "lat": 57.2639,
+      "lon": 68.5186
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 84,
+    "name": "Kurgan",
+    "name_ru": "Курганская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 69621.85,
+    "center": {
+      "lat": 55.4316,
+      "lon": 65.3505
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 85,
+    "name": "Omsk",
+    "name_ru": "Омская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 115558.67,
+    "center": {
+      "lat": 56.0471,
+      "lon": 73.3995
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 86,
+    "name": "Qostanay",
+    "name_ru": "Костанайская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 229815.84,
+    "center": {
+      "lat": 51.2854,
+      "lon": 64.1291
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 87,
+    "name": "Pavlodar",
+    "name_ru": "Павлодарская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 108409.41,
+    "center": {
+      "lat": 52.2076,
+      "lon": 76.3751
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 88,
+    "name": "Novosibirsk",
+    "name_ru": "Новосибирская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 150972.85,
+    "center": {
+      "lat": 55.3139,
+      "lon": 80.0832
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 89,
+    "name": "Chelyabinsk",
+    "name_ru": "Челябинская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 107883.91,
+    "center": {
+      "lat": 54.1131,
+      "lon": 60.2383
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 90,
+    "name": "Altay",
+    "name_ru": "Республика Алтай",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Kray",
+    "area_km2": 149530.66,
+    "center": {
+      "lat": 52.4268,
+      "lon": 82.8667
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 91,
+    "name": "Orenburg",
+    "name_ru": "Оренбургская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 179102.89,
+    "center": {
+      "lat": 51.5157,
+      "lon": 56.2149
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 92,
+    "name": "West Kazakhstan",
+    "name_ru": "Западно-Казахстанская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 135041.14,
+    "center": {
+      "lat": 49.8909,
+      "lon": 50.5145
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 93,
+    "name": "Saratov",
+    "name_ru": "Саратовская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 104708.21,
+    "center": {
+      "lat": 51.6742,
+      "lon": 46.6368
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 94,
+    "name": "Astrakhan'",
+    "name_ru": "Астраханская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 68200.73,
+    "center": {
+      "lat": 47.0334,
+      "lon": 47.7227
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 95,
+    "name": "Volgograd",
+    "name_ru": "Волгоградская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 104583.94,
+    "center": {
+      "lat": 49.5014,
+      "lon": 44.4488
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 96,
+    "name": "Atyrau",
+    "name_ru": "Атырауская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 147786.47,
+    "center": {
+      "lat": 47.7744,
+      "lon": 51.7585
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 97,
+    "name": "Ida-Viru",
+    "name_ru": "Ида-Вирумаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 4802.22,
+    "center": {
+      "lat": 59.1333,
+      "lon": 27.4446
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 98,
+    "name": "Põlva",
+    "name_ru": "Пылвамаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 2766.03,
+    "center": {
+      "lat": 58.0905,
+      "lon": 27.1696
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 99,
+    "name": "Tartu",
+    "name_ru": "Тартумаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 4320.76,
+    "center": {
+      "lat": 58.3727,
+      "lon": 26.7967
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 100,
+    "name": "Jõgeva",
+    "name_ru": "Йыгевамаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 3837.96,
+    "center": {
+      "lat": 58.7313,
+      "lon": 26.5975
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 101,
+    "name": "Crimea",
+    "name_ru": "Автономная Республика Крым",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 42952.88,
+    "center": {
+      "lat": 45.3115,
+      "lon": 34.2784
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 102,
+    "name": "Maga Buryatdan",
+    "name_ru": "Магаданская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 438993.85,
+    "center": {
+      "lat": 62.6257,
+      "lon": 153.797
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 103,
+    "name": "Sakhalin",
+    "name_ru": "Сахалинская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 615140.22,
+    "center": {
+      "lat": 47.3479,
+      "lon": 152.467
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 104,
+    "name": "Sevastopol",
+    "name_ru": "Севастополь",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Gorod Federalnogo Znacheniya",
+    "area_km2": 1438.46,
+    "center": {
+      "lat": 44.5182,
+      "lon": 33.6396
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 105,
+    "name": "Chukchi Autonomous Okrug",
+    "name_ru": "Чукотский автономный округ",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Avtonomnyy Okrug",
+    "area_km2": 7699661.96,
+    "center": {
+      "lat": 66.7517,
+      "lon": 170.516
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 106,
+    "name": "Yamal-Nenets",
+    "name_ru": "Ямало-Ненецкий автономный округ",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Avtonomnyy Okrug",
+    "area_km2": 630773.8,
+    "center": {
+      "lat": 65.4117,
+      "lon": 75.1874
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 107,
+    "name": "Nenets",
+    "name_ru": "Ненецкий автономный округ",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Avtonomnyy Okrug",
+    "area_km2": 267062.3,
+    "center": {
+      "lat": 67.8271,
+      "lon": 56.2877
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 108,
+    "name": "Sakha (Yakutia)",
+    "name_ru": "Якутия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Avtonomnyy Okrug",
+    "area_km2": 2839892.08,
+    "center": {
+      "lat": 65.5964,
+      "lon": 130.989
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 109,
+    "name": "Nicas",
+    "name_ru": "Ницский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 438.36,
+    "center": {
+      "lat": 56.3535,
+      "lon": 21.0871
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 110,
+    "name": "Liepāja",
+    "name_ru": "Лиепая",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 95.52,
+    "center": {
+      "lat": 56.5616,
+      "lon": 21.0399
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 111,
+    "name": "Grobinas",
+    "name_ru": "Гробинский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 756.31,
+    "center": {
+      "lat": 56.4778,
+      "lon": 21.2507
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 112,
+    "name": "Pavilostas",
+    "name_ru": "Павилостский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 764.58,
+    "center": {
+      "lat": 56.8115,
+      "lon": 21.2474
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 113,
+    "name": "Ventspils",
+    "name_ru": "Вентспилс",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 3493.47,
+    "center": {
+      "lat": 57.3367,
+      "lon": 21.8185
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 114,
+    "name": "Ventspils",
+    "name_ru": "Вентспилс",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 107.38,
+    "center": {
+      "lat": 57.396,
+      "lon": 21.5869
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 115,
+    "name": "Dundagas",
+    "name_ru": "Дундагский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 979.32,
+    "center": {
+      "lat": 57.5837,
+      "lon": 22.4057
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 116,
+    "name": "Rojas",
+    "name_ru": "Ройский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 633.78,
+    "center": {
+      "lat": 57.4888,
+      "lon": 22.7688
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 117,
+    "name": "Talsi",
+    "name_ru": "Талсинский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 2198.15,
+    "center": {
+      "lat": 57.317,
+      "lon": 22.6192
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 118,
+    "name": "Mersraga",
+    "name_ru": "Мерсрагский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 186.59,
+    "center": {
+      "lat": 57.3317,
+      "lon": 23.0567
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 119,
+    "name": "Engures",
+    "name_ru": "Энгурский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 980.78,
+    "center": {
+      "lat": 57.0017,
+      "lon": 23.3222
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 120,
+    "name": "Jurmala",
+    "name_ru": "Юрмала",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 201.79,
+    "center": {
+      "lat": 56.9608,
+      "lon": 23.7352
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 121,
+    "name": "Riga",
+    "name_ru": "Рига",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 427.56,
+    "center": {
+      "lat": 56.9878,
+      "lon": 24.1235
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 122,
+    "name": "Carnikavas",
+    "name_ru": "Царникавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 173.57,
+    "center": {
+      "lat": 57.1203,
+      "lon": 24.2464
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 123,
+    "name": "Saulkrastu",
+    "name_ru": "Саулкрастский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 129.84,
+    "center": {
+      "lat": 57.2552,
+      "lon": 24.4305
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 124,
+    "name": "Limbaži",
+    "name_ru": "Лимбажский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1877.08,
+    "center": {
+      "lat": 57.5879,
+      "lon": 24.6925
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 125,
+    "name": "Lääne",
+    "name_ru": "Ляэнемаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 3640.63,
+    "center": {
+      "lat": 59.0075,
+      "lon": 23.2541
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 126,
+    "name": "Harju",
+    "name_ru": "Харьюмаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 7196.16,
+    "center": {
+      "lat": 59.3206,
+      "lon": 25.1734
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 127,
+    "name": "Lääne-Viru",
+    "name_ru": "Ляэне-Вирумаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 3988.54,
+    "center": {
+      "lat": 59.229,
+      "lon": 26.3773
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 128,
+    "name": "City of St. Petersburg",
+    "name_ru": "Санкт-Петербург",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Gorod Federalnogo Znacheniya",
+    "area_km2": 4113.08,
+    "center": {
+      "lat": 59.8064,
+      "lon": 30.2901
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 129,
+    "name": "Arkhangel'sk",
+    "name_ru": "Архангельская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 1750206.72,
+    "center": {
+      "lat": 63.3132,
+      "lon": 41.9939
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 130,
+    "name": "Krasnoyarsk",
+    "name_ru": "Красноярский край",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Kray",
+    "area_km2": 2557974.14,
+    "center": {
+      "lat": 65.5602,
+      "lon": 95.2029
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 131,
+    "name": "Kalmyk",
+    "name_ru": "Калмыкия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 96222.44,
+    "center": {
+      "lat": 46.5191,
+      "lon": 45.4681
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 132,
+    "name": "Kamchatka",
+    "name_ru": "Камчатский край",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 814690.32,
+    "center": {
+      "lat": 56.5325,
+      "lon": 160.187
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 133,
+    "name": "Saare",
+    "name_ru": "Сааремаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Novads",
+    "area_km2": 6913.84,
+    "center": {
+      "lat": 57.8027,
+      "lon": 23.2464
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 134,
+    "name": "Hiiu",
+    "name_ru": "Хийумаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 1913.06,
+    "center": {
+      "lat": 58.8594,
+      "lon": 22.5428
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 136,
+    "name": "Kauno",
+    "name_ru": "Каунасский уезд",
+    "country": "Lithuania",
+    "iso_code": "LT",
+    "type": "Apskritis",
+    "area_km2": 11046.69,
+    "center": {
+      "lat": 55.0673,
+      "lon": 23.9879
+    },
+    "owner": "Lithuania"
+  },
+  {
+    "id": 137,
+    "name": "Smiltenes",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1009.45,
+    "center": {
+      "lat": 57.4025,
+      "lon": 26.0091
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 138,
+    "name": "Balvu",
+    "name_ru": "Балвский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1857.97,
+    "center": {
+      "lat": 57.0151,
+      "lon": 27.4348
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 139,
+    "name": "Strencu",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 653.18,
+    "center": {
+      "lat": 57.6356,
+      "lon": 25.7924
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 140,
+    "name": "Beverinas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 401.07,
+    "center": {
+      "lat": 57.5293,
+      "lon": 25.592
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 141,
+    "name": "Burtnieku",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1016.28,
+    "center": {
+      "lat": 57.6809,
+      "lon": 25.3393
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 142,
+    "name": "Kocenu",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 749.43,
+    "center": {
+      "lat": 57.5415,
+      "lon": 25.2116
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 143,
+    "name": "Rezeknes",
+    "name_ru": "Резекне",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 3183.84,
+    "center": {
+      "lat": 56.3554,
+      "lon": 27.2633
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 144,
+    "name": "Vecpiebalgas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 682.3,
+    "center": {
+      "lat": 57.108,
+      "lon": 25.7024
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 145,
+    "name": "Raunas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 761.55,
+    "center": {
+      "lat": 57.3411,
+      "lon": 25.641
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 146,
+    "name": "Priekulu",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 552.21,
+    "center": {
+      "lat": 57.3657,
+      "lon": 25.4447
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 147,
+    "name": "Pargaujas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 766.04,
+    "center": {
+      "lat": 57.3575,
+      "lon": 25.0767
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 148,
+    "name": "Krimuldas",
+    "name_ru": "Кримулдский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 464.08,
+    "center": {
+      "lat": 57.2798,
+      "lon": 24.7863
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 149,
+    "name": "Gulbene",
+    "name_ru": "Гулбенский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 2641.1,
+    "center": {
+      "lat": 57.1723,
+      "lon": 26.5803
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 150,
+    "name": "Rugaju",
+    "name_ru": "Ругайский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 601.53,
+    "center": {
+      "lat": 56.9853,
+      "lon": 27.1093
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 151,
+    "name": "Jaunpiebalgas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 292.09,
+    "center": {
+      "lat": 57.1448,
+      "lon": 26.0091
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 152,
+    "name": "Aglonas",
+    "name_ru": "Аглонский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 529.99,
+    "center": {
+      "lat": 56.0979,
+      "lon": 27.0929
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 153,
+    "name": "Riebinu",
+    "name_ru": "Риебиньский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1112.91,
+    "center": {
+      "lat": 56.3637,
+      "lon": 26.8189
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 154,
+    "name": "Vilanu",
+    "name_ru": "Виляны",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 370.47,
+    "center": {
+      "lat": 56.5518,
+      "lon": 26.8884
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 155,
+    "name": "Babites",
+    "name_ru": "Бабитский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 490.92,
+    "center": {
+      "lat": 56.8913,
+      "lon": 23.7639
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 156,
+    "name": "Garkalnes",
+    "name_ru": "Гаркалнский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 327.14,
+    "center": {
+      "lat": 57.0221,
+      "lon": 24.3875
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 157,
+    "name": "Kekavas",
+    "name_ru": "Кекавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 526.23,
+    "center": {
+      "lat": 56.8054,
+      "lon": 24.2628
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 158,
+    "name": "Marupes",
+    "name_ru": "Марупский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 137.76,
+    "center": {
+      "lat": 56.8913,
+      "lon": 23.9438
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 159,
+    "name": "Olaines",
+    "name_ru": "Олайнский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 522.62,
+    "center": {
+      "lat": 56.789,
+      "lon": 23.9561
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 160,
+    "name": "Salaspils",
+    "name_ru": "Саласпилсский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 149.67,
+    "center": {
+      "lat": 56.8708,
+      "lon": 24.365
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 161,
+    "name": "Stopinu",
+    "name_ru": "Стопиньский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 62.74,
+    "center": {
+      "lat": 56.9362,
+      "lon": 24.3323
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 162,
+    "name": "Sejas",
+    "name_ru": "Сейский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 325.18,
+    "center": {
+      "lat": 57.198,
+      "lon": 24.5327
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 163,
+    "name": "Malpils",
+    "name_ru": "Малпилсский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 312.98,
+    "center": {
+      "lat": 57.0017,
+      "lon": 24.9581
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 164,
+    "name": "Siguldas",
+    "name_ru": "Сигулдский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 631.19,
+    "center": {
+      "lat": 57.0998,
+      "lon": 24.8272
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 165,
+    "name": "Madona",
+    "name_ru": "Мадонский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 3128.1,
+    "center": {
+      "lat": 56.805,
+      "lon": 26.2344
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 166,
+    "name": "Lubanas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 493.87,
+    "center": {
+      "lat": 56.9362,
+      "lon": 26.7126
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 167,
+    "name": "Varaklanu",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 380.83,
+    "center": {
+      "lat": 56.6336,
+      "lon": 26.643
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 168,
+    "name": "Amatas",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 957.62,
+    "center": {
+      "lat": 57.0794,
+      "lon": 25.3384
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 169,
+    "name": "Erglu",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 540.18,
+    "center": {
+      "lat": 56.8954,
+      "lon": 25.6656
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 170,
+    "name": "Cesvaines",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 200.27,
+    "center": {
+      "lat": 57.0099,
+      "lon": 26.275
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 171,
+    "name": "Ogre",
+    "name_ru": "Огрский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1453.6,
+    "center": {
+      "lat": 56.8577,
+      "lon": 25.1269
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 172,
+    "name": "Ropazu",
+    "name_ru": "Ропажский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 428.01,
+    "center": {
+      "lat": 56.9649,
+      "lon": 24.5818
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 173,
+    "name": "Ikskiles",
+    "name_ru": "Икшкиле",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 133.35,
+    "center": {
+      "lat": 56.8545,
+      "lon": 24.5695
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 174,
+    "name": "Baldones",
+    "name_ru": "Балдонский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 220.77,
+    "center": {
+      "lat": 56.7316,
+      "lon": 24.3555
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 175,
+    "name": "Keguma",
+    "name_ru": "Кегумсский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 801.9,
+    "center": {
+      "lat": 56.6541,
+      "lon": 24.729
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 176,
+    "name": "Iecavas",
+    "name_ru": "Иецавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 392.13,
+    "center": {
+      "lat": 56.6132,
+      "lon": 24.2055
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 177,
+    "name": "Plavinu",
+    "name_ru": "Плявиньский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 564.5,
+    "center": {
+      "lat": 56.6868,
+      "lon": 25.731
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 178,
+    "name": "Kokneses",
+    "name_ru": "Кокнесский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 489.37,
+    "center": {
+      "lat": 56.7031,
+      "lon": 25.4447
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 179,
+    "name": "Aizkraukles",
+    "name_ru": "Айзкраукльский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 96.27,
+    "center": {
+      "lat": 56.6459,
+      "lon": 25.228
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 180,
+    "name": "Skriveru",
+    "name_ru": "Скриверский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 109.21,
+    "center": {
+      "lat": 56.6786,
+      "lon": 25.0971
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 181,
+    "name": "Lielvardes",
+    "name_ru": "Лиелвардский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 285.17,
+    "center": {
+      "lat": 56.7332,
+      "lon": 24.9523
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 182,
+    "name": "Jaunjelgavas",
+    "name_ru": "Яунелгавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 763.13,
+    "center": {
+      "lat": 56.5109,
+      "lon": 25.3016
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 183,
+    "name": "Preilu",
+    "name_ru": "Прейльский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 742.74,
+    "center": {
+      "lat": 56.2674,
+      "lon": 26.696
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 184,
+    "name": "Livanu",
+    "name_ru": "Ливанский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 876.38,
+    "center": {
+      "lat": 56.3841,
+      "lon": 26.324
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 185,
+    "name": "Varkavas",
+    "name_ru": "Варкавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 375.31,
+    "center": {
+      "lat": 56.2165,
+      "lon": 26.5122
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 186,
+    "name": "Jekabpils",
+    "name_ru": "Екабпилс",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1459.54,
+    "center": {
+      "lat": 56.3227,
+      "lon": 25.9607
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 187,
+    "name": "Krustpils",
+    "name_ru": "Крустпилсский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1159.81,
+    "center": {
+      "lat": 56.5559,
+      "lon": 26.1972
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 188,
+    "name": "Salas",
+    "name_ru": "Салский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 385.78,
+    "center": {
+      "lat": 56.4905,
+      "lon": 25.7187
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 189,
+    "name": "Aizputes",
+    "name_ru": "Айзпутский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 817.88,
+    "center": {
+      "lat": 56.7232,
+      "lon": 21.5943
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 190,
+    "name": "Kuldigas",
+    "name_ru": "Кулдигский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 2642.36,
+    "center": {
+      "lat": 56.9626,
+      "lon": 21.9858
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 191,
+    "name": "Alsungas",
+    "name_ru": "Алсунгский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 287.52,
+    "center": {
+      "lat": 56.9915,
+      "lon": 21.5583
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 192,
+    "name": "Skrundas",
+    "name_ru": "Скрундский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 669.09,
+    "center": {
+      "lat": 56.6446,
+      "lon": 21.9901
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 193,
+    "name": "Kandavas",
+    "name_ru": "Кандавский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 880.14,
+    "center": {
+      "lat": 56.9403,
+      "lon": 22.6964
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 194,
+    "name": "Tukums",
+    "name_ru": "Тукумсский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1985.86,
+    "center": {
+      "lat": 56.9505,
+      "lon": 23.0121
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 195,
+    "name": "Dobele",
+    "name_ru": "Добельский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 1455.23,
+    "center": {
+      "lat": 56.6172,
+      "lon": 23.2005
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 196,
+    "name": "Jaunpils",
+    "name_ru": "Яунпилсский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 285.11,
+    "center": {
+      "lat": 56.7686,
+      "lon": 22.9132
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 197,
+    "name": "Brocenu",
+    "name_ru": "Броценский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 611.7,
+    "center": {
+      "lat": 56.7003,
+      "lon": 22.6412
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 198,
+    "name": "Ozolnieku",
+    "name_ru": "Озолниекский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 544.4,
+    "center": {
+      "lat": 56.6377,
+      "lon": 23.9479
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 199,
+    "name": "Rapla",
+    "name_ru": "Рапламаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 3307.31,
+    "center": {
+      "lat": 58.9829,
+      "lon": 24.6953
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 200,
+    "name": "Järva",
+    "name_ru": "Ярвамаа",
+    "country": "Estonia",
+    "iso_code": "EE",
+    "type": "Maakond",
+    "area_km2": 3117.94,
+    "center": {
+      "lat": 58.9729,
+      "lon": 25.6829
+    },
+    "owner": "Estonia"
+  },
+  {
+    "id": 201,
+    "name": "Minsk",
+    "name_ru": "Минская область",
+    "country": "Belarus",
+    "iso_code": "BY",
+    "type": "Gorod",
+    "area_km2": 43239.7,
+    "center": {
+      "lat": 53.1945,
+      "lon": 27.4703
+    },
+    "owner": "Belarus"
+  },
+  {
+    "id": 202,
+    "name": "Bashkortostan",
+    "name_ru": "Республика Башкортостан",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 134339.9,
+    "center": {
+      "lat": 54.2086,
+      "lon": 56.5575
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 203,
+    "name": "Sverdlovsk",
+    "name_ru": "Свердловская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 186442.46,
+    "center": {
+      "lat": 58.8952,
+      "lon": 61.7078
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 204,
+    "name": "Khanty-Mansiy",
+    "name_ru": "Ханты-Мансийский автономный округ — Югра",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Avtonomnyy Okrug",
+    "area_km2": 504927.01,
+    "center": {
+      "lat": 61.4315,
+      "lon": 71.3806
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 205,
+    "name": "Lipetsk",
+    "name_ru": "Липецкая область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 24813.27,
+    "center": {
+      "lat": 52.7462,
+      "lon": 39.2073
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 206,
+    "name": "Tambov",
+    "name_ru": "Тамбовская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 35450.7,
+    "center": {
+      "lat": 52.7808,
+      "lon": 41.5945
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 207,
+    "name": "Tomsk",
+    "name_ru": "Томская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 272201.71,
+    "center": {
+      "lat": 58.4467,
+      "lon": 82.2299
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 208,
+    "name": "Tatarstan",
+    "name_ru": "Татарстан",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 72755.43,
+    "center": {
+      "lat": 55.374,
+      "lon": 50.7364
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 209,
+    "name": "Ul'yanovsk",
+    "name_ru": "Ульяновская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 51512.17,
+    "center": {
+      "lat": 53.9248,
+      "lon": 47.3773
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 210,
+    "name": "Penza",
+    "name_ru": "Пензенская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 40030.69,
+    "center": {
+      "lat": 53.0562,
+      "lon": 44.8159
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 211,
+    "name": "Kemerovo",
+    "name_ru": "Кемеровская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 92048.04,
+    "center": {
+      "lat": 54.6462,
+      "lon": 87.1676
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 212,
+    "name": "Orel",
+    "name_ru": "Орловская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 26891.92,
+    "center": {
+      "lat": 52.8778,
+      "lon": 36.4166
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 213,
+    "name": "Irkutsk",
+    "name_ru": "Иркутская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 936809.95,
+    "center": {
+      "lat": 56.8255,
+      "lon": 105.966
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 214,
+    "name": "Khakass",
+    "name_ru": "Хакасия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 66902.76,
+    "center": {
+      "lat": 53.3643,
+      "lon": 89.8405
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 215,
+    "name": "Mordovia",
+    "name_ru": "Мордовия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 32389.8,
+    "center": {
+      "lat": 54.1154,
+      "lon": 44.4631
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 216,
+    "name": "Kaluga",
+    "name_ru": "Калужская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 36728.19,
+    "center": {
+      "lat": 54.2421,
+      "lon": 35.3416
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 217,
+    "name": "Kostroma",
+    "name_ru": "Костромская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 60341.9,
+    "center": {
+      "lat": 58.3882,
+      "lon": 43.4689
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 218,
+    "name": "Yaroslavl'",
+    "name_ru": "Ярославская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 39383.75,
+    "center": {
+      "lat": 57.7329,
+      "lon": 39.2547
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 219,
+    "name": "Vladimir",
+    "name_ru": "Владимирская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 35814.87,
+    "center": {
+      "lat": 55.8966,
+      "lon": 40.6207
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 220,
+    "name": "Ryazan'",
+    "name_ru": "Рязанская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 37664.09,
+    "center": {
+      "lat": 54.3363,
+      "lon": 40.6258
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 221,
+    "name": "Ivanovo",
+    "name_ru": "Ивановская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 26866.98,
+    "center": {
+      "lat": 57.1213,
+      "lon": 41.6244
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 222,
+    "name": "Nizhegorod",
+    "name_ru": "Нижегородская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 81685.23,
+    "center": {
+      "lat": 56.1384,
+      "lon": 44.7751
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 223,
+    "name": "Tula",
+    "name_ru": "Тульская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 26528.8,
+    "center": {
+      "lat": 54.0668,
+      "lon": 37.4161
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 224,
+    "name": "Chuvash",
+    "name_ru": "Чувашия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 19255.55,
+    "center": {
+      "lat": 55.4883,
+      "lon": 47.1662
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 225,
+    "name": "Vologda",
+    "name_ru": "Вологодская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 131744.06,
+    "center": {
+      "lat": 59.6397,
+      "lon": 40.9333
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 226,
+    "name": "Novgorod",
+    "name_ru": "Новгородская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 58369.21,
+    "center": {
+      "lat": 58.4228,
+      "lon": 32.9454
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 227,
+    "name": "Tver'",
+    "name_ru": "Тверская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 89764.04,
+    "center": {
+      "lat": 57.0297,
+      "lon": 34.5445
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 228,
+    "name": "Moskovskaya",
+    "name_ru": "Московская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 62339.88,
+    "center": {
+      "lat": 55.1508,
+      "lon": 38.671
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 229,
+    "name": "Moskva",
+    "name_ru": "Москва",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Gorod Federalnogo Znacheniya",
+    "area_km2": 5468.37,
+    "center": {
+      "lat": 55.7177,
+      "lon": 37.6188
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 230,
+    "name": "Mariy-El",
+    "name_ru": "Марий Эл",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 30262.03,
+    "center": {
+      "lat": 56.5407,
+      "lon": 47.9131
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 231,
+    "name": "Kirov",
+    "name_ru": "Кировская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 135557.84,
+    "center": {
+      "lat": 58.1926,
+      "lon": 50.1112
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 232,
+    "name": "Udmurt",
+    "name_ru": "Удмуртия",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 38089.05,
+    "center": {
+      "lat": 57.3433,
+      "lon": 52.7957
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 233,
+    "name": "Komi",
+    "name_ru": "Республика Коми",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 463286.67,
+    "center": {
+      "lat": 64.1194,
+      "lon": 55.8183
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 234,
+    "name": "Perm'",
+    "name_ru": "Пермский край",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Kray",
+    "area_km2": 150351.9,
+    "center": {
+      "lat": 58.8735,
+      "lon": 56.5878
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 235,
+    "name": "Samara",
+    "name_ru": "Самарская область",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Oblast",
+    "area_km2": 64229.54,
+    "center": {
+      "lat": 53.1783,
+      "lon": 50.4377
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 236,
+    "name": "Stavropol'",
+    "name_ru": "Ставропольский край",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Kray",
+    "area_km2": 60446.99,
+    "center": {
+      "lat": 44.981,
+      "lon": 43.2791
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 237,
+    "name": "Adygey",
+    "name_ru": "Адыгея",
+    "country": "Russia",
+    "iso_code": "RU",
+    "type": "Respublika",
+    "area_km2": 17143.04,
+    "center": {
+      "lat": 44.4658,
+      "lon": 40.1293
+    },
+    "owner": "Russia"
+  },
+  {
+    "id": 238,
+    "name": "Aqmola",
+    "name_ru": "Акмолинская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 136581.21,
+    "center": {
+      "lat": 51.928,
+      "lon": 69.8519
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 239,
+    "name": "Qaraghandy",
+    "name_ru": "Карагандинская область",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Oblasy",
+    "area_km2": 363846.87,
+    "center": {
+      "lat": 48.0823,
+      "lon": 70.1925
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 240,
+    "name": "City of Minsk",
+    "name_ru": "Минск",
+    "country": "Belarus",
+    "iso_code": "BY",
+    "type": "Voblasts'",
+    "area_km2": 604.24,
+    "center": {
+      "lat": 53.9005,
+      "lon": 27.6424
+    },
+    "owner": "Belarus"
+  },
+  {
+    "id": 241,
+    "name": "Almaty City",
+    "name_ru": "Алма-Ата",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Unknown",
+    "area_km2": 315.58,
+    "center": {
+      "lat": 43.2709,
+      "lon": 76.9424
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 242,
+    "name": "Astana",
+    "name_ru": "Нур-Султан",
+    "country": "Kazakhstan",
+    "iso_code": "KZ",
+    "type": "Unknown",
+    "area_km2": 696.24,
+    "center": {
+      "lat": 51.1503,
+      "lon": 71.4538
+    },
+    "owner": "Kazakhstan"
+  },
+  {
+    "id": 243,
+    "name": "Jelgava",
+    "name_ru": "Елгава",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 95.01,
+    "center": {
+      "lat": 56.6457,
+      "lon": 23.7011
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 244,
+    "name": "Daugavpils",
+    "name_ru": "Даугавпилс",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 136.16,
+    "center": {
+      "lat": 55.8814,
+      "lon": 26.5517
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 245,
+    "name": "Rezekne",
+    "name_ru": "Резекне",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 39.89,
+    "center": {
+      "lat": 56.516,
+      "lon": 27.3335
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 246,
+    "name": "Durbes",
+    "name_ru": "Дурбский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 469.73,
+    "center": {
+      "lat": 56.6142,
+      "lon": 21.4069
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 247,
+    "name": "Incukalna",
+    "name_ru": "Инчукалнский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 120.22,
+    "center": {
+      "lat": 57.0998,
+      "lon": 24.635
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 248,
+    "name": "Ādaži",
+    "name_ru": "Адажский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 204.09,
+    "center": {
+      "lat": 57.108,
+      "lon": 24.3855
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 249,
+    "name": "Valmiera",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 20.98,
+    "center": {
+      "lat": 57.5374,
+      "lon": 25.4161
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 250,
+    "name": "Cesu",
+    "name_ru": "Цесисский край",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 315.11,
+    "center": {
+      "lat": 57.2396,
+      "lon": 25.4307
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 251,
+    "name": "Ligatnes",
+    "name_ru": "Валмиера",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Novads",
+    "area_km2": 215.26,
+    "center": {
+      "lat": 57.1775,
+      "lon": 25.0726
+    },
+    "owner": "Latvia"
+  },
+  {
+    "id": 252,
+    "name": "Jekabpils",
+    "name_ru": "Екабпилс",
+    "country": "Latvia",
+    "iso_code": "LV",
+    "type": "Republikas Pilsētas",
+    "area_km2": 32.03,
+    "center": {
+      "lat": 56.5068,
+      "lon": 25.8619
+    },
+    "owner": "Latvia"
+  }
+]

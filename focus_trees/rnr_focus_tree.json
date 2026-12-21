@@ -1,0 +1,475 @@
+{
+  "tag": "RNR",
+  "nodes": [
+    {
+      "id": "rnr_crisis_root",
+      "name": "Системный кризис",
+      "desc": "Рубль падает до уровня Марианской впадины. Анархия проникает в каждый уголок страны. Генштаб ждёт решений, но сверху не приходит ничего, кроме тишины.",
+      "x": 0,
+      "y": 0,
+      "cost_days": 70,
+      "prerequisites": [],
+      "effects": {
+        "stability": -15,
+        "political_power_per_day": 1
+      }
+    },
+    {
+      "id": "martial_law",
+      "name": "Чрезвычайное положение",
+      "desc": "Кравцов вводит ЧП в крупнейших городах. Танки на улицах Москвы. Это успокаивает толпу, но пугает элиты.",
+      "x": 0,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "rnr_crisis_root"
+      ],
+      "effects": {
+        "stability": 15,
+        "political_power": -20,
+        "military_factory": 2
+      }
+    },
+    {
+      "id": "kravtsov_iron_fist",
+      "name": "Железная рука Кравцова",
+      "desc": "Аресты оппозиционеров, зачистка губернаторов. Кравцов показывает, кто в доме хозяин. Мир осуждает, но внутри страны становится тише.",
+      "x": 0,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "martial_law"
+      ],
+      "effects": {
+        "stability": 10,
+        "political_power": 50,
+        "relations_all": -10
+      }
+    },
+    {
+      "id": "last_decree",
+      "name": "Последний указ империи",
+      "desc": "Абсурдный, но исполняемый. Чем ближе крах, тем безумнее законы. Народ смеётся, но страх парализует волю к сопротивлению.",
+      "x": 0,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "kravtsov_iron_fist"
+      ],
+      "effects": {
+        "stability": 5,
+        "political_power": 30,
+        "triggers_event": "absurd_law_event"
+      }
+    },
+    {
+      "id": "point_of_no_return",
+      "name": "Точка невозврата",
+      "desc": "Страна расколота. ДВСДР и ССО ушли. НИ вот-вот провозгласит независимость. Кравцов понимает: либо он удержит остатки, либо история закончится.",
+      "x": 0,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "last_decree"
+      ],
+      "effects": {
+        "stability": -20,
+        "political_power": 50,
+        "unlocks_branch": "party_struggle"
+      }
+    },
+    {
+      "id": "mobilize_loyalists",
+      "name": "Мобилизация лоялистов",
+      "desc": "Формирование народных дружин и отрядов самообороны из сторонников 'Новой России'. Они не солдаты, но их много.",
+      "x": -2,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "rnr_crisis_root"
+      ],
+      "effects": {
+        "stability": 10,
+        "manpower": 5000
+      }
+    },
+    {
+      "id": "media_control",
+      "name": "Контроль над СМИ",
+      "desc": "Все телеканалы переходят под прямой контроль Кремля. Интернет замедляется. Правда теперь только одна — государственная.",
+      "x": -2,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "mobilize_loyalists"
+      ],
+      "effects": {
+        "stability": 15,
+        "relations_West": -20
+      }
+    },
+    {
+      "id": "purge_general_staff",
+      "name": "Чистка генштаба",
+      "desc": "Генералы, сомневающиеся в Кравцове, отправлены в отставку. На их места приходят лоялисты. Армия слабеет, но становится послушной.",
+      "x": -2,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "media_control"
+      ],
+      "effects": {
+        "army_experience": 20,
+        "stability": -10
+      }
+    },
+    {
+      "id": "fortress_moscow",
+      "name": "Операция 'Крепость Москва'",
+      "desc": "Превращение столицы в неприступную крепость. Блокпосты, ДОТы на Садовом кольце, зенитки на крышах высоток.",
+      "x": -2,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "purge_general_staff"
+      ],
+      "effects": {
+        "core_defense": 30,
+        "add_elite_divisions": 3
+      }
+    },
+    {
+      "id": "ban_mondays",
+      "name": "Указ о запрете понедельников",
+      "desc": "Чтобы повысить продуктивность, Кравцов объявляет понедельник выходным днём. Экономика в шоке, но народ временно доволен.",
+      "x": 2,
+      "y": 2,
+      "cost_days": 70,
+      "prerequisites": [
+        "rnr_crisis_root"
+      ],
+      "effects": {
+        "stability": 5,
+        "political_power": -10
+      }
+    },
+    {
+      "id": "air_tax",
+      "name": "Налог на воздух",
+      "desc": "Казна пуста. Минфин предлагает брать налог за каждый вдох в черте города. Абсурд? Да. Работает? Как ни странно, деньги капают.",
+      "x": 2,
+      "y": 4,
+      "cost_days": 90,
+      "prerequisites": [
+        "ban_mondays"
+      ],
+      "effects": {
+        "money": 500,
+        "stability": -15
+      }
+    },
+    {
+      "id": "mandatory_poetry",
+      "name": "Обязательная поэзия",
+      "desc": "Для поднятия боевого духа вводится обязательное чтение стихов Пушкина и Маяковского на всех государственных собраниях.",
+      "x": 2,
+      "y": 6,
+      "cost_days": 120,
+      "prerequisites": [
+        "air_tax"
+      ],
+      "effects": {
+        "culture": 10,
+        "stability": -5
+      }
+    },
+    {
+      "id": "eternal_winter_law",
+      "name": "Закон о вечной зиме",
+      "desc": "Официальное признание того, что лето в России отменяется. Военные получают приоритет на уголь и дрова. Гражданские мерзнут.",
+      "x": 2,
+      "y": 8,
+      "cost_days": 150,
+      "prerequisites": [
+        "mandatory_poetry"
+      ],
+      "effects": {
+        "war_support": 10,
+        "relations_all": -20
+      }
+    },
+    {
+      "id": "ultimatum_dvsdr",
+      "name": "Ультиматум ДВСДР",
+      "desc": "Кравцов требует от Дальнего Востока вернуться в состав РНР. ДВСДР отвечает молчанием и усиливает границы.",
+      "x": -4,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "rnr_crisis_root"
+      ],
+      "effects": {
+        "relations_DVSDR": -30,
+        "war_support": 10
+      }
+    },
+    {
+      "id": "op_quiet_ocean",
+      "name": "Военная операция 'Тихий океан'",
+      "desc": "Попытка силового возвращения Камчатки. Флот РНР терпит поражение в Охотском море. Позор для генштаба.",
+      "x": -4,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "ultimatum_dvsdr"
+      ],
+      "effects": {
+        "army_experience": 50,
+        "stability": -20
+      }
+    },
+    {
+      "id": "negotiate_horde",
+      "name": "Переговоры с Ордой",
+      "desc": "Хан Орды требует дань за 'нейтралитет' ССО. Кравцов соглашается. Унижение, но необходимое.",
+      "x": -4,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "op_quiet_ocean"
+      ],
+      "effects": {
+        "relations_SSO": 20,
+        "money": -500
+      }
+    },
+    {
+      "id": "recognize_ni",
+      "name": "Признание НИ",
+      "desc": "Кравцов осознаёт, что Сибирь потеряна. Официальное признание Новосибирской Империи. Это больно, но это сохраняет лицо.",
+      "x": -4,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "negotiate_horde"
+      ],
+      "mutually_exclusive": [
+        "deny_ni"
+      ],
+      "effects": {
+        "stability": 10,
+        "political_power": -30,
+        "relations_NI": 10
+      }
+    },
+    {
+      "id": "deny_ni",
+      "name": "Отрицание НИ",
+      "desc": "'Сибирь — это Россия! Мы не признаём никаких императоров!' Кравцов объявляет Семёна I государственным преступником.",
+      "x": -6,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "negotiate_horde"
+      ],
+      "mutually_exclusive": [
+        "recognize_ni"
+      ],
+      "effects": {
+        "war_support": 20,
+        "relations_NI": -20
+      }
+    },
+    {
+      "id": "sanctions_response",
+      "name": "Ответ на санкции",
+      "desc": "ЕС и НАТО душат экономику. Кравцов объявляет курс на полное импортозамещение. Качество падает, но своё родное.",
+      "x": 4,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "rnr_crisis_root"
+      ],
+      "effects": {
+        "relations_West": -20,
+        "stability": 10
+      }
+    },
+    {
+      "id": "pivot_east",
+      "name": "Поворот на Восток",
+      "desc": "Если Запад закрыл двери, мы пойдём к Пекину. Китай предлагает кредиты в обмен на ресурсы и территории.",
+      "x": 4,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "sanctions_response"
+      ],
+      "effects": {
+        "relations_CN": 30,
+        "relations_USA": -10
+      }
+    },
+    {
+      "id": "kuril_compromise",
+      "name": "Курильский компромисс",
+      "desc": "Чтобы получить японские инвестиции, Кравцов предлагает передать Хабомаи и Шикотан. Националисты в ярости.",
+      "x": 4,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "pivot_east"
+      ],
+      "effects": {
+        "relations_JP": 20,
+        "stability": -10
+      }
+    },
+    {
+      "id": "nuclear_shield",
+      "name": "Ядерный щит",
+      "desc": "Последний козырь РНР. Угроза применить тактическое ядерное оружие против любого, кто посягнёт на остатки страны.",
+      "x": 4,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "kuril_compromise"
+      ],
+      "effects": {
+        "war_support": 50,
+        "relations_all": -30
+      }
+    },
+    {
+      "id": "prep_elections",
+      "name": "Подготовка к выборам",
+      "desc": "Ноябрь 2027 года. Кравцов назначает выборы в ГосДуму, чтобы показать миру: демократия в РНР жива.",
+      "x": 0,
+      "y": 10,
+      "cost_days": 90,
+      "prerequisites": [
+        "point_of_no_return"
+      ],
+      "effects": {
+        "stability": 10,
+        "political_power": 30
+      }
+    },
+    {
+      "id": "register_parties",
+      "name": "Регистрация партий",
+      "desc": "Для видимости плюрализма регистрируются 'Огурец' (подконтрольный НИ), 'Груша' (демократы) и 'Пенсионеры РНР'.",
+      "x": 0,
+      "y": 12,
+      "cost_days": 120,
+      "prerequisites": [
+        "prep_elections"
+      ],
+      "effects": {
+        "political_power": 20,
+        "triggers_event": "parties_registered"
+      }
+    },
+    {
+      "id": "kravtsov_campaign",
+      "name": "Кампания Кравцова",
+      "desc": "Административный ресурс работает на полную. 'Новая Россия' должна победить любой ценой.",
+      "x": -1,
+      "y": 14,
+      "cost_days": 150,
+      "prerequisites": [
+        "register_parties"
+      ],
+      "mutually_exclusive": [
+        "monika_campaign"
+      ],
+      "effects": {
+        "stability": 20,
+        "political_power": 50
+      }
+    },
+    {
+      "id": "monika_campaign",
+      "name": "Кампания Моники",
+      "desc": "Загадочная кандидатка от ЛКРНР. Никто не знает её программу, но её плакаты появляются на каждой стене. Народ тянется к ней.",
+      "x": 1,
+      "y": 14,
+      "cost_days": 150,
+      "prerequisites": [
+        "register_parties"
+      ],
+      "mutually_exclusive": [
+        "kravtsov_campaign"
+      ],
+      "effects": {
+        "stability": 30,
+        "political_power": 80
+      }
+    },
+    {
+      "id": "kravtsov_wins",
+      "name": "Победа 'Новой России'",
+      "desc": "Фальсификации сработали. Кравцов остаётся у власти. Моника арестована по обвинению в экстремизме. РНР выстояла, но трещит по швам.",
+      "x": -2,
+      "y": 16,
+      "cost_days": 200,
+      "prerequisites": [
+        "kravtsov_campaign"
+      ],
+      "effects": {
+        "stability": 25,
+        "political_power": 100,
+        "triggers_event": "monika_arrested"
+      }
+    },
+    {
+      "id": "rnr_survives",
+      "name": "РНР выстояла",
+      "desc": "Кравцов удержал ядро страны. Впереди годы изоляции и милитаризации, но флаг РНР всё ещё развевается над Кремлём.",
+      "x": -2,
+      "y": 18,
+      "cost_days": 150,
+      "prerequisites": [
+        "kravtsov_wins"
+      ],
+      "effects": {
+        "stability": 20,
+        "army_experience": 50,
+        "national_spirit": "kravtsov_dictatorship"
+      }
+    },
+    {
+      "id": "monika_wins",
+      "name": "Победа ЛКРНР",
+      "desc": "Невозможное случилось. Моника набирает 69%. Кравцов в панике бежит из страны. Улицы Москвы заполнены ликующими людьми с книгами.",
+      "x": 2,
+      "y": 16,
+      "cost_days": 200,
+      "prerequisites": [
+        "monika_campaign"
+      ],
+      "effects": {
+        "stability": 30,
+        "political_power": 150,
+        "triggers_event": "kravtsov_exiled"
+      }
+    },
+    {
+      "id": "literary_revolution",
+      "name": "Литературная революция",
+      "desc": "РНР упразднена. Рождается Литературная Народная Республика. Эпоха Моники начинается. 'Книга и серп!' скандирует Москва.",
+      "x": 2,
+      "y": 18,
+      "cost_days": 150,
+      "prerequisites": [
+        "monika_wins"
+      ],
+      "effects": {
+        "stability": 25,
+        "culture": 100,
+        "transforms_country": "LNR",
+        "national_spirit": "literary_revolution"
+      }
+    }
+  ]
+}

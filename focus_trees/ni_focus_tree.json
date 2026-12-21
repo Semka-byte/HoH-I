@@ -1,0 +1,652 @@
+{
+  "tag": "NI",
+  "nodes": [
+    {
+      "id": "sib_neutrality_root",
+      "name": "Сибирский нейтралитет",
+      "desc": "Объявление полного суверенитета Новосибирской Империи. Мы больше не часть чьих-то амбиций — мы самостоятельная сила, диктующая свои правила игры на просторах Сибири.",
+      "x": 0,
+      "y": 0,
+      "cost_days": 70,
+      "prerequisites": [],
+      "effects": {
+        "stability": 15,
+        "political_power": 30
+      }
+    },
+    {
+      "id": "imperial_mandate",
+      "name": "Императорский мандат",
+      "desc": "Семён I получает благословение на правление. Император — помазанник Божий и главный инженер государства.",
+      "x": 0,
+      "y": 2,
+      "cost_days": 70,
+      "prerequisites": [
+        "sib_neutrality_root"
+      ],
+      "effects": {
+        "stability": 15,
+        "political_power": 30
+      }
+    },
+    {
+      "id": "techno_priesthood",
+      "name": "Технократическое жречество",
+      "desc": "Учёные и инженеры становятся новой аристократией. Академгородок — святыня империи.",
+      "x": 0,
+      "y": 4,
+      "cost_days": 100,
+      "prerequisites": [
+        "imperial_mandate"
+      ],
+      "effects": {
+        "research_slot": 1,
+        "stability": 10,
+        "culture": 50
+      }
+    },
+    {
+      "id": "civilizing_mission",
+      "name": "Цивилизаторская миссия",
+      "desc": "НИ — наследница всей России. Мы несём порядок хаосу, науку невежеству, веру безверию.",
+      "x": 0,
+      "y": 6,
+      "cost_days": 120,
+      "prerequisites": [
+        "techno_priesthood"
+      ],
+      "effects": {
+        "relations_all": 20,
+        "culture": 80
+      }
+    },
+    {
+      "id": "sacred_throne",
+      "name": "Священный трон",
+      "desc": "Коронация Семёна I в соборе Новосибирска. Монархия получает божественную санкцию. Церемонии, регалии, придворный этикет.",
+      "x": 0,
+      "y": 8,
+      "cost_days": 150,
+      "prerequisites": [
+        "civilizing_mission"
+      ],
+      "effects": {
+        "stability": 25,
+        "political_power": -20,
+        "culture": 120
+      }
+    },
+    {
+      "id": "lnr_benefit",
+      "name": "Выгода для ЛНРвцев",
+      "desc": "Прагматичный шаг навстречу Литературным Коммунистам. Экономическая поддержка укрепит доверие Моники и откроет путь к диалогу.",
+      "x": -2,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "sib_neutrality_root"
+      ],
+      "effects": {
+        "relations_LNR": 30,
+        "stability": 5
+      }
+    },
+    {
+      "id": "lnr_friendship",
+      "name": "Дружба с врагом",
+      "desc": "Моника и Семён I находят общий язык. Невозможное становится возможным — два лидера, две идеологии, одна цель: стабильность Сибири.",
+      "x": -2,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "lnr_benefit"
+      ],
+      "effects": {
+        "relations_LNR": 40,
+        "stability": 10
+      }
+    },
+    {
+      "id": "russian_alliance",
+      "name": "Российский альянс под одним флагом",
+      "desc": "НИ и ЛНР объединяются против внешних угроз. Два полюса силы, одна судьба. Моника понимает: без нас она не выживет.",
+      "x": -2,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "lnr_friendship"
+      ],
+      "effects": {
+        "relations_LNR": 50,
+        "alliance_with_LNR": true,
+        "stability": 15
+      }
+    },
+    {
+      "id": "anti_china_bloc",
+      "name": "Анти-Китайский блок",
+      "desc": "Восточный сосед слишком близко. Пора создать буфер из сибирских республик, чтобы защитить наши границы от экспансии Пекина.",
+      "x": -2,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "russian_alliance"
+      ],
+      "effects": {
+        "relations_CN": -40,
+        "military_factory": 3,
+        "stability": 10
+      }
+    },
+    {
+      "id": "great_monarchy",
+      "name": "Великая Монархия",
+      "desc": "Монархия — не пережиток прошлого, а будущее. Время объединить все русские земли под одной короной. ЛНР должна понять своё место.",
+      "x": -2,
+      "y": 10,
+      "cost_days": 200,
+      "prerequisites": [
+        "anti_china_bloc"
+      ],
+      "mutually_exclusive": [
+        "global_friendship"
+      ],
+      "effects": {
+        "stability": 25,
+        "political_power": 80,
+        "military_factory": 5,
+        "unlocks_branch": "military_expansion"
+      },
+      "cross_branch_connection": {
+        "target_focus": "military_modernization",
+        "target_branch": "military_expansion",
+        "description": "Радикальная дипломатия открывает путь к войне. Как именно вы начнёте её — выбор за вами."
+      }
+    },
+    {
+      "id": "global_friendship",
+      "name": "Мировая дружба",
+      "desc": "НИ — не изоляционисты. Мы торгуем со всеми, кроме тех, кто угрожает миру. Моника может остаться вассалом, но мы выбираем мир.",
+      "x": 0,
+      "y": 10,
+      "cost_days": 200,
+      "prerequisites": [
+        "anti_china_bloc"
+      ],
+      "mutually_exclusive": [
+        "great_monarchy"
+      ],
+      "effects": {
+        "relations_all": 30,
+        "civilian_factory": 5,
+        "stability": 20
+      }
+    },
+    {
+      "id": "sso_pact",
+      "name": "Пакт с Ордой",
+      "desc": "Северно-Сибирская Орда — наш сосед. Хан Орды прагматичен: он торгует ресурсами, но не любит чужаков. Мы предлагаем ему союз против общих угроз.",
+      "x": -4,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "sib_neutrality_root"
+      ],
+      "effects": {
+        "relations_SSO": 25,
+        "stability": 5
+      }
+    },
+    {
+      "id": "siberian_bloc",
+      "name": "Сибирский блок",
+      "desc": "НИ и ССО формируют оборонительный альянс. Орда признаёт нашу гегемонию в обмен на защиту от внешних угроз.",
+      "x": -4,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "sso_pact"
+      ],
+      "effects": {
+        "relations_SSO": 30,
+        "alliance_with_SSO": true,
+        "stability": 10
+      }
+    },
+    {
+      "id": "united_siberia",
+      "name": "Единая Сибирь",
+      "desc": "Сибирь едина под скипетром Семёна I. Орда признаёт нашу гегемонию, и мы становимся доминирующей силой региона.",
+      "x": -4,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "lnr_friendship"
+      ],
+      "effects": {
+        "stability": 20,
+        "culture": 50,
+        "relations_SSO": 20
+      }
+    },
+    {
+      "id": "resource_truce",
+      "name": "Перемирие за ресурсы",
+      "desc": "ССО богата алмазами, золотом и редкоземельными металлами. Мы покупаем их по справедливой цене — Орда получает деньги, мы — ресурсы.",
+      "x": -4,
+      "y": 8,
+      "cost_days": 100,
+      "prerequisites": [
+        "united_siberia"
+      ],
+      "effects": {
+        "relations_SSO": 15,
+        "civilian_factory": 3,
+        "money": 1500
+      }
+    },
+    {
+      "id": "pavlodar_question",
+      "name": "Павлодарский вопрос",
+      "desc": "Павлодарская область вошла в состав НИ, но Казахстан считает её своей. Астана требует вернуть территорию. Мы должны решить этот спор.",
+      "x": -6,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "sib_neutrality_root"
+      ],
+      "effects": {
+        "relations_KZ": -20,
+        "stability": 5
+      }
+    },
+    {
+      "id": "kz_settlement",
+      "name": "Урегулирование с Астаной",
+      "desc": "Мы признаём претензии Казахстана, но предлагаем компромисс: Павлодар остаётся у НИ, но мы выплачиваем компенсацию и открываем торговые коридоры.",
+      "x": -6,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "pavlodar_question"
+      ],
+      "effects": {
+        "relations_KZ": 30,
+        "money": -500,
+        "civilian_factory": 2
+      }
+    },
+    {
+      "id": "trans_siberian_corridor",
+      "name": "Транссибирский коридор",
+      "desc": "НИ становится ключевым транзитным узлом между Европой и Азией. Казахстан получает доступ к нашим портам, мы — к их рынкам.",
+      "x": -6,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "kz_settlement"
+      ],
+      "effects": {
+        "relations_KZ": 20,
+        "trade": 25,
+        "civilian_factory": 3
+      }
+    },
+    {
+      "id": "military_modernization",
+      "name": "Военная модернизация",
+      "desc": "Реорганизация армии по технократическим стандартам. Устаревшие части расформированы, новые дивизии формируются.",
+      "x": 2,
+      "y": 2,
+      "cost_days": 100,
+      "prerequisites": [
+        "great_monarchy"
+      ],
+      "available": {
+        "custom_trigger": "has_completed_focus = great_monarchy"
+      },
+      "effects": {
+        "army_experience": 50,
+        "military_factory": 2
+      }
+    },
+    {
+      "id": "great_siberia",
+      "name": "Великая Сибирия",
+      "desc": "Мобилизация ресурсов всей Сибири. Каждый завод, каждый рудник работает на победу.",
+      "x": 2,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "military_modernization"
+      ],
+      "effects": {
+        "army_experience": 100,
+        "military_factory": 3,
+        "stability": 10
+      }
+    },
+    {
+      "id": "free_monarchy_rally",
+      "name": "Да здравствует Вольная Монархия!",
+      "desc": "Открытое объявление ЛНР врагом. Семён I обращается к народу: 'Мы не прячемся за масками дружбы. Мы идём на войну с открытым забралом!'",
+      "x": 2,
+      "y": 6,
+      "cost_days": 90,
+      "prerequisites": [
+        "great_siberia"
+      ],
+      "mutually_exclusive": [
+        "secret_mobilization"
+      ],
+      "effects": {
+        "stability": 15,
+        "war_support": 30,
+        "lnr_enemy": true
+      }
+    },
+    {
+      "id": "war_of_peoples",
+      "name": "Война народов",
+      "desc": "Объявление войны ЛНР. Чистый casus belli: защита сибирского суверенитета от литературного коммунизма.",
+      "x": 2,
+      "y": 8,
+      "cost_days": 70,
+      "prerequisites": [
+        "free_monarchy_rally"
+      ],
+      "effects": {
+        "war_declared": "LNR",
+        "war_support": 20
+      }
+    },
+    {
+      "id": "secret_mobilization",
+      "name": "Тайная мобилизация",
+      "desc": "Скрытная подготовка к войне. Генералы шепчутся, дивизии перебрасываются к границам, но Моника ничего не замечает.",
+      "x": 2,
+      "y": 6,
+      "cost_days": 90,
+      "prerequisites": [
+        "great_siberia"
+      ],
+      "mutually_exclusive": [
+        "free_monarchy_rally"
+      ],
+      "effects": {
+        "army_experience": 100,
+        "political_power": -10,
+        "secret_mobilization": true
+      }
+    },
+    {
+      "id": "diplomatic_facade",
+      "name": "Дипломатический фасад",
+      "desc": "Обман Моники. Мы улыбаемся, жмём руки, подписываем пакты — а в это время Ново-Николаевский мост остаётся открытым. Ловушка готова.",
+      "x": 2,
+      "y": 8,
+      "cost_days": 120,
+      "prerequisites": [
+        "secret_mobilization"
+      ],
+      "effects": {
+        "relations_LNR": 30,
+        "lnr_trust": 80,
+        "bridge_not_mined": true
+      }
+    },
+    {
+      "id": "backstab_strike",
+      "name": "Удар в спину",
+      "desc": "Внезапное нападение через открытый мост. ЛНР не готова. Фланги бьют, центр держит. Окружной наступ начинается.",
+      "x": 2,
+      "y": 10,
+      "cost_days": 70,
+      "prerequisites": [
+        "diplomatic_facade"
+      ],
+      "effects": {
+        "war_declared": "LNR",
+        "attack_bonus": 25,
+        "attack_bonus_days": 60,
+        "stability": -20
+      }
+    },
+    {
+      "id": "encirclement_tactic",
+      "name": "Окружной наступ",
+      "desc": "Активация тактики двойного охвата. Фланги отходят к ключевым узлам, заманивая врага в мешок, центр держит Ново-Николаевский мост.",
+      "x": 2,
+      "y": 12,
+      "cost_days": 100,
+      "prerequisites": [
+        "backstab_strike"
+      ],
+      "effects": {
+        "flank_attack": 20,
+        "center_defense": 30,
+        "encirclement_complete": true,
+        "tactical_positions": {
+          "flanks_retreat_to": [
+            "Akademgorodok_Line",
+            "Kalininsky_Fortress"
+          ],
+          "center_holds_at": [
+            "Novo-Nikolaevsky_Bridge",
+            "Ob_River_East_Bank"
+          ],
+          "encirclement_zone": "Moscow_Suburbs"
+        }
+      }
+    },
+    {
+      "id": "rise_country",
+      "name": "Вставай, страна великая!",
+      "desc": "Семён I обращается к народу, используя слова, знакомые каждому сибиряку со школьной скамьи. Но теперь они звучат иначе — не как призыв защищать коммунизм, а как призыв защитить Империю.",
+      "x": 2,
+      "y": 10,
+      "cost_days": 100,
+      "prerequisites": [
+        "war_of_peoples"
+      ],
+      "effects": {
+        "war_support": 25,
+        "stability": 10,
+        "army_experience": 50
+      }
+    },
+    {
+      "id": "mighty_siberians",
+      "name": "Могучие горняки и Сибиряки",
+      "desc": "Мобилизация всех ресурсов Сибири. Каждый завод, каждый рудник работает на победу. ЛНР не устоит.",
+      "x": 2,
+      "y": 12,
+      "cost_days": 120,
+      "prerequisites": [
+        "rise_country"
+      ],
+      "effects": {
+        "military_factory": 4,
+        "army_experience": 100
+      }
+    },
+    {
+      "id": "imperial_and_divine_will",
+      "name": "На всё воля императорская и божья",
+      "desc": "Семён I принимает личное командование. Все вооружённые силы под единым контролем. ЛНР обречена.",
+      "x": 2,
+      "y": 14,
+      "cost_days": 150,
+      "prerequisites": [
+        "mighty_siberians",
+        "encirclement_tactic"
+      ],
+      "effects": {
+        "army_experience": 200,
+        "division_attack": 5,
+        "lnr_debuff": {
+          "stability": -45,
+          "organization": -45
+        }
+      }
+    },
+    {
+      "id": "military_fist_to_capital",
+      "name": "Военный кулак по столице вражеской!",
+      "desc": "Финальный удар по Москве. Все дивизии НИ сосредоточены на столице ЛНР. Моника понимает: конец близок.",
+      "x": 2,
+      "y": 16,
+      "cost_days": 180,
+      "prerequisites": [
+        "imperial_and_divine_will"
+      ],
+      "effects": {
+        "army_experience": 300,
+        "division_attack": 10,
+        "owns_province": "Moskva"
+      }
+    },
+    {
+      "id": "day_of_divine_victory",
+      "name": "День Божьей Победы",
+      "desc": "Финал войны. Москва под контролем НИ. Ивент: пощадить Монику (вассализация), аннексировать ЛНР или разделить её на 4 государства.",
+      "x": 2,
+      "y": 18,
+      "cost_days": 70,
+      "prerequisites": [
+        "military_fist_to_capital"
+      ],
+      "conditions": {
+        "owns_province": "Moskva",
+        "focus_completed": "imperial_and_divine_will"
+      },
+      "effects": {
+        "war_end": true,
+        "event": "lnr_fate_choice"
+      }
+    },
+    {
+      "id": "army_reform",
+      "name": "Армейская реформа",
+      "desc": "Реорганизация армии по технократическим стандартам. Устаревшие части расформированы.",
+      "x": 4,
+      "y": 2,
+      "cost_days": 70,
+      "prerequisites": [
+        "sib_neutrality_root"
+      ],
+      "effects": {
+        "army_experience": 100,
+        "military_factory": 2
+      }
+    },
+    {
+      "id": "siberian_academy",
+      "name": "Сибирская военная академия",
+      "desc": "Открытие военной академии в Новосибирске. Подготовка офицеров нового поколения.",
+      "x": 4,
+      "y": 4,
+      "cost_days": 100,
+      "prerequisites": [
+        "army_reform"
+      ],
+      "effects": {
+        "army_slot": 1,
+        "army_experience": 50
+      }
+    },
+    {
+      "id": "modern_equipment",
+      "name": "Современное вооружение",
+      "desc": "Закупка современного вооружения. Танки, артиллерия, ПВО.",
+      "x": 4,
+      "y": 6,
+      "cost_days": 120,
+      "prerequisites": [
+        "siberian_academy"
+      ],
+      "effects": {
+        "army_experience": 500,
+        "military_factory": 3
+      }
+    },
+    {
+      "id": "elite_guard",
+      "name": "Императорская гвардия",
+      "desc": "Формирование Императорской гвардии — элитных частей, преданных лично Семёну I.",
+      "x": 4,
+      "y": 8,
+      "cost_days": 150,
+      "prerequisites": [
+        "modern_equipment"
+      ],
+      "effects": {
+        "add_elite_divisions": 3,
+        "army_experience": 20
+      }
+    },
+    {
+      "id": "supreme_command",
+      "name": "Верховное командование",
+      "desc": "Создание Верховного командования. Все вооружённые силы под единым контролем.",
+      "x": 4,
+      "y": 10,
+      "cost_days": 180,
+      "prerequisites": [
+        "elite_guard"
+      ],
+      "effects": {
+        "army_experience": 1000,
+        "modifier_division_attack": 5
+      }
+    },
+    {
+      "id": "bridge_control",
+      "name": "Контроль переправ",
+      "desc": "Все мосты через Обь берутся под контроль элитных частей. Ново-Николаевский мост — ключевая точка обороны.",
+      "x": 4,
+      "y": 12,
+      "cost_days": 70,
+      "prerequisites": [
+        "supreme_command"
+      ],
+      "effects": {
+        "core_defense": 20,
+        "modifier_bridge_control": true,
+        "army_experience": 100
+      }
+    },
+    {
+      "id": "novo_nikolaevsky_fortress",
+      "name": "Ново-Николаевская крепость",
+      "desc": "Ново-Николаевский мост минируется и превращается в укреплённый рубеж. ЛНР не сможет форсировать его без огромных потерь.",
+      "x": 4,
+      "y": 14,
+      "cost_days": 100,
+      "prerequisites": [
+        "bridge_control"
+      ],
+      "effects": {
+        "modifier_bridge_defense": 50,
+        "add_elite_divisions": 2,
+        "army_experience": 150
+      }
+    },
+    {
+      "id": "encirclement_doctrine",
+      "name": "Доктрина окружного наступа",
+      "desc": "Семён I завершает разработку тактики двойного охвата. Фланги получают +20% к атаке, центр — +30% к обороне.",
+      "x": 4,
+      "y": 16,
+      "cost_days": 120,
+      "prerequisites": [
+        "novo_nikolaevsky_fortress"
+      ],
+      "effects": {
+        "modifier_flank_attack": 20,
+        "modifier_center_defense": 30,
+        "army_experience": 200
+      }
+    }
+  ]
+}

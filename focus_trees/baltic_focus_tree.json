@@ -1,0 +1,61 @@
+{
+  "tag": "BALTIC",
+  "nodes": [
+    {
+      "id": "baltic_root",
+      "name": "Балтийское единство",
+      "desc": "Рига, Вильнюс и Таллин объединяют усилия. Перед лицом хаоса на востоке мы должны стоять вместе.",
+      "x": 0, "y": 0, "cost_days": 70,
+      "prerequisites": [],
+      "effects": { "stability": 10, "political_power": 30 }
+    },
+    {
+      "id": "nato_integration",
+      "name": "Интеграция с НАТО",
+      "desc": "Усиление военного присутствия Альянса на наших территориях. Мы под защитой.",
+      "x": -2, "y": 2, "cost_days": 100,
+      "prerequisites": ["baltic_root"],
+      "effects": { "relations_NATO": 50, "army_experience": 50 }
+    },
+    {
+      "id": "baltic_energy_grid",
+      "name": "Энергетическая независимость",
+      "desc": "Отключение от энергосистемы РНР. Переход на европейские стандарты и ВИЭ.",
+      "x": 2, "y": 2, "cost_days": 100,
+      "prerequisites": ["baltic_root"],
+      "effects": { "stability": 15, "civilian_factory": 2 }
+    },
+    {
+      "id": "lv_branch",
+      "name": "Латвийский транзит",
+      "desc": "Рига становится главным портом для товаров, уходящих от санкций РНР.",
+      "x": -2, "y": 4, "cost_days": 120,
+      "prerequisites": ["nato_integration"],
+      "effects": { "trade": 40, "money": 800 }
+    },
+    {
+      "id": "lt_branch",
+      "name": "Литовский щит",
+      "desc": "Укрепление границы с Калининградом и РНР. Литва — передовой рубеж обороны.",
+      "x": 0, "y": 4, "cost_days": 120,
+      "prerequisites": ["nato_integration", "baltic_energy_grid"],
+      "effects": { "core_defense": 20, "military_factory": 2 }
+    },
+    {
+      "id": "ee_branch",
+      "name": "Эстонский киберщит",
+      "desc": "Создание киберкомандования. Мы защитим наши данные от русских хакеров.",
+      "x": 2, "y": 4, "cost_days": 120,
+      "prerequisites": ["baltic_energy_grid"],
+      "effects": { "research_slot": 1, "stability": 10 }
+    },
+    {
+      "id": "baltic_assembly",
+      "name": "Балтийская Ассамблея",
+      "desc": "Полное политическое и военное объединение трёх республик в единый кулак.",
+      "x": 0, "y": 6, "cost_days": 150,
+      "prerequisites": ["lv_branch", "lt_branch", "ee_branch"],
+      "effects": { "stability": 20, "army_experience": 100, "forms_Baltic_Entente": true }
+    }
+  ]
+}

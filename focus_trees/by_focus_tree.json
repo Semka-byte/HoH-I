@@ -1,0 +1,45 @@
+{
+  "tag": "BY",
+  "nodes": [
+    {
+      "id": "by_root",
+      "name": "Суверенитет",
+      "desc": "Минск сохраняет нейтралитет. Мы не лезем в русский хаос, но и не открываем двери НАТО.",
+      "x": 0, "y": 0, "cost_days": 70,
+      "prerequisites": [],
+      "effects": { "stability": 15, "political_power": 20 }
+    },
+    {
+      "id": "eu_rnr_balance",
+      "name": "Балансирование",
+      "desc": "Торговля с ЕС на западе, поставки газа из РНР на востоке. Мы идём по канату.",
+      "x": 0, "y": 2, "cost_days": 100,
+      "prerequisites": ["by_root"],
+      "effects": { "relations_EU": 20, "relations_RNR": 20, "trade": 20 }
+    },
+    {
+      "id": "partisan_memory",
+      "name": "Партизанская память",
+      "desc": "Вспомним уроки истории. Если кто-то придёт на нашу землю — леса заговорят.",
+      "x": -2, "y": 4, "cost_days": 120,
+      "prerequisites": ["eu_rnr_balance"],
+      "effects": { "core_defense": 30, "war_support": 15 }
+    },
+    {
+      "id": "it_park_minsk",
+      "name": "Парк высоких технологий",
+      "desc": "Превращение Минска в IT-хаб Восточной Европы. Кремниевая долина по-белорусски.",
+      "x": 2, "y": 4, "cost_days": 120,
+      "prerequisites": ["eu_rnr_balance"],
+      "effects": { "research_slot": 2, "money": 1000 }
+    },
+    {
+      "id": "neutral_bastion",
+      "name": "Нейтральный бастион",
+      "desc": "Беларусь объявляет о вечном нейтралитете. Любая агрессия против нас будет встречена общим осуждением.",
+      "x": 0, "y": 6, "cost_days": 150,
+      "prerequisites": ["partisan_memory", "it_park_minsk"],
+      "effects": { "stability": 20, "relations_all": 10 }
+    }
+  ]
+}

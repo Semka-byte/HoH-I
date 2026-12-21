@@ -1,0 +1,53 @@
+{
+  "tag": "KZ",
+  "nodes": [
+    {
+      "id": "kz_root",
+      "name": "Независимый путь",
+      "desc": "Астана наблюдает за хаосом на севере. Мы должны выжить между молотом и наковальней.",
+      "x": 0, "y": 0, "cost_days": 70,
+      "prerequisites": [],
+      "effects": { "stability": 10, "political_power": 20 }
+    },
+    {
+      "id": "pavlodar_revanchism",
+      "name": "Павлодар — наш!",
+      "desc": "Новосибирская Империя захватила нашу землю. Мы не забудем и не простим.",
+      "x": -2, "y": 2, "cost_days": 100,
+      "prerequisites": ["kz_root"],
+      "effects": { "relations_NI": -30, "war_support": 20, "claims_on_Pavlodar": true }
+    },
+    {
+      "id": "astana_economy",
+      "name": "Экономика Степи",
+      "desc": "Диверсификация экономики. Нефть, газ, уран — наши козыри.",
+      "x": 2, "y": 2, "cost_days": 100,
+      "prerequisites": ["kz_root"],
+      "effects": { "money": 1500, "civilian_factory": 3 }
+    },
+    {
+      "id": "multi_vector_diplomacy",
+      "name": "Многовекторность",
+      "desc": "Мы торгуем и с НИ, и с ЛНР, и с Китаем. У Казахстана нет друзей, есть только интересы.",
+      "x": 0, "y": 4, "cost_days": 120,
+      "prerequisites": ["pavlodar_revanchism", "astana_economy"],
+      "effects": { "relations_all": 15, "trade": 40 }
+    },
+    {
+      "id": "modernize_army",
+      "name": "Реформа вооружённых сил",
+      "desc": "Закупка современного оружия. Армия Казахстана должна быть готова ко всему.",
+      "x": -2, "y": 6, "cost_days": 150,
+      "prerequisites": ["multi_vector_diplomacy"],
+      "effects": { "army_experience": 100, "military_factory": 2 }
+    },
+    {
+      "id": "great_silk_road",
+      "name": "Новый Шёлковый путь",
+      "desc": "Казахстан становится главным транзитным хабом между Европой и Азией.",
+      "x": 2, "y": 6, "cost_days": 150,
+      "prerequisites": ["multi_vector_diplomacy"],
+      "effects": { "trade": 60, "civilian_factory": 4 }
+    }
+  ]
+}

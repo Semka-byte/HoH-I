@@ -1,0 +1,376 @@
+"""
+map_engine.py — Движок отрисовки карты HoH I (пре-бета v0.2)
+Исправлено: проекция, game_state, _handle_single_event
+"""
+import pygame
+import math
+from data_loader import load_provinces
+from country import create_hoh_countries
+from game_state import GameState
+
+
+SCREEN_WIDTH = 1280
+SCREEN_HEIGHT = 720
+INFO_PANEL_WIDTH = 300
+MAP_WIDTH = SCREEN_WIDTH - INFO_PANEL_WIDTH
+MAP_HEIGHT = SCREEN_HEIGHT
+FPS = 60
+
+COLOR_OCEAN = (20, 40, 80)
+COLOR_BORDER = (30, 30, 30)
+COLOR_HOVER = (255, 255, 100)
+COLOR_SELECTED = (255, 200, 0)
+COLOR_TEXT = (240, 240, 240)
+COLOR_PANEL = (40, 40, 50)
+
+HOH_COLORS = {
+    'NI': (255, 215, 0),
+    'LNR': (220, 50, 100),
+    'RNR': (50, 100, 220),
+    'SSO': (128, 0, 128),
+    'DVSDR': (255, 140, 0),
+    'BY': (50, 150, 50),
+    'KZ': (0, 180, 180),
+    'LV': (200, 180, 50),
+    'LT': (200, 150, 50),
+    'EE': (100, 180, 220),
+    'NEUTRAL': (128, 128, 128),
+}
+
+
+def simplify_polygon(coords, tolerance=0.3):
+    if len(coords) < 4:
+        return coords
+    result = [coords[0]]
+    for i in range(1, len(coords) - 1):
+        x1, y1 = result[-1]
+        x2, y2 = coords[i]
+        if math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2) >= tolerance:
+            result.append(coords[i])
+    result.append(coords[-1])
+    return result
+
+
+def polygon_to_screen(engine, coords):
+    return [engine._geo_to_screen(lon, lat) for lon, lat in coords]
+
+
+class Camera:
+    def __init__(self, map_width, map_height):
+        self.map_width = map_width
+        self.map_height = map_height
+        self.zoom = 1.0
+        self.offset_x = 0.0
+        self.offset_y = 0.0
+        self.dragging = False
+        self.drag_start = (0, 0)
+
+    def zoom_at(self, factor, px, py):
+        old_zoom = self.zoom
+        self.zoom = max(0.3, min(self.zoom * factor, 10.0))
+        self.offset_x = px - (px - self.offset_x) * (self.zoom / old_zoom)
+        self.offset_y = py - (py - self.offset_y) * (self.zoom / old_zoom)
+
+    def start_drag(self, pos):
+        self.dragging = True
+        self.drag_start = pos
+
+    def end_drag(self):
+        self.dragging = False
+
+    def move(self, pos):
+        if self.dragging:
+            dx = pos[0] - self.drag_start[0]
+            dy = pos[1] - self.drag_start[1]
+            self.offset_x += dx
+            self.offset_y += dy
+            self.drag_start = pos
+
+
+class Projection:
+    def __init__(self, min_lon, max_lon, min_lat, max_lat, width, height):
+        self.min_lon = min_lon
+        self.max_lon = max_lon
+        self.min_lat = min_lat
+        self.max_lat = max_lat
+        self.width = width
+        self.height = height
+        avg_lat = (min_lat + max_lat) / 2
+        self.lon_scale = math.cos(math.radians(avg_lat))
+
+    def lon_to_x(self, lon):
+        return (lon - self.min_lon) / (self.max_lon - self.min_lon) * self.width
+
+    def lat_to_y(self, lat):
+        return (self.max_lat - lat) / (self.max_lat - self.min_lat) * self.height
+
+    def geo_to_screen(self, lon, lat, camera):
+        x = self.lon_to_x(lon) * self.lon_scale * camera.zoom + camera.offset_x
+        y = self.lat_to_y(lat) * camera.zoom + camera.offset_y
+        return int(x), int(y)
+
+    def screen_to_geo(self, px, py, camera):
+        lon = ((px - camera.offset_x) / (camera.zoom * self.lon_scale)) / self.width * (self.max_lon - self.min_lon) + self.min_lon
+        lat = self.max_lat - ((py - camera.offset_y) / camera.zoom) / self.height * (self.max_lat - self.min_lat)
+        return lon, lat
+
+
+class MapEngine:
+    def __init__(self, music=None, game_state=None):
+        pygame.init()
+        if not pygame.font.get_init():
+            pygame.font.init()
+
+        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+        pygame.display.set_caption("HoH I — Карта РНР (пре-бета v0.2)")
+        self.clock = pygame.time.Clock()
+        self.font = pygame.font.SysFont('Arial', 14)
+        self.font_large = pygame.font.SysFont('Arial', 20)
+        self.font_small = pygame.font.SysFont('Arial', 12)
+
+        self.music = music
+
+        print("🗺️ Загрузка провинций...")
+        self.provinces = load_provinces()
+        print(f"✅ Загружено {len(self.provinces)} провинций")
+
+        print("🏳️ Создание стран по лору HoH I...")
+        self.countries = create_hoh_countries(self.provinces)
+        for code, c in self.countries.items():
+            print(f"   {c}")
+
+        self.game_state: GameState = game_state if game_state is not None else GameState()
+
+        province_map: dict = {}
+        for country in self.countries.values():
+            for province in country.provinces:
+                if province.id is not None:
+                    province_map[int(province.id)] = country.code
+        self.game_state.set_province_map(province_map)
+
+        self.camera = Camera(MAP_WIDTH, MAP_HEIGHT)
+        self.selected_province = None
+        self.hovered_province = None
+
+        self._init_projection()
+        self._center_camera()
+
+    def _init_projection(self):
+        all_lons, all_lats = [], []
+        for p in self.provinces:
+            bbox = p.get_bounding_box()
+            all_lons.extend([bbox[0], bbox[2]])
+            all_lats.extend([bbox[1], bbox[3]])
+        self.projection = Projection(
+            min(all_lons), max(all_lons),
+            min(all_lats), max(all_lats),
+            MAP_WIDTH, MAP_HEIGHT
+        )
+
+    def _center_camera(self):
+        cx = self.projection.lon_to_x((self.projection.min_lon + self.projection.max_lon) / 2)
+        cy = self.projection.lat_to_y((self.projection.min_lat + self.projection.max_lat) / 2)
+        self.camera.offset_x = MAP_WIDTH / 2 - cx * self.camera.zoom
+        self.camera.offset_y = MAP_HEIGHT / 2 - cy * self.camera.zoom
+
+    def _geo_to_screen(self, lon, lat):
+        return self.projection.geo_to_screen(lon, lat, self.camera)
+
+    def _screen_to_geo(self, px, py):
+        return self.projection.screen_to_geo(px, py, self.camera)
+
+    def _get_province_color(self, province):
+        tag = self.game_state.get_owner_tag(province)
+        return HOH_COLORS.get(tag, HOH_COLORS['NEUTRAL'])
+
+    def _get_owner_name(self, province):
+        return self.game_state.get_owner_name(province)
+
+    def _draw_ocean(self):
+        self.screen.fill(COLOR_OCEAN)
+
+    def _draw_provinces(self):
+        sorted_prov = sorted(self.provinces, key=lambda p: p.area_km2, reverse=True)
+        for province in sorted_prov:
+            geom = province.geometry
+            geom_type = geom.get('type', '')
+            geom_coords = geom.get('coordinates', [])
+
+            color = self._get_province_color(province)
+            if province == self.selected_province:
+                color = COLOR_SELECTED
+            elif province == self.hovered_province:
+                color = COLOR_HOVER
+
+            polygons = []
+            if geom_type == 'Polygon':
+                polygons = [geom_coords]
+            elif geom_type == 'MultiPolygon':
+                polygons = geom_coords
+
+            tolerance = 0.3 / self.camera.zoom
+            for polygon in polygons:
+                outer_ring = polygon[0] if polygon else []
+                if len(outer_ring) < 3:
+                    continue
+                simplified = simplify_polygon(outer_ring, tolerance)
+                points = polygon_to_screen(self, simplified)
+                xs = [p[0] for p in points]
+                ys = [p[1] for p in points]
+                if (max(xs) < 0 or min(xs) > MAP_WIDTH or
+                        max(ys) < 0 or min(ys) > MAP_HEIGHT):
+                    continue
+                if len(points) >= 3:
+                    try:
+                        pygame.draw.polygon(self.screen, color, points)
+                        pygame.draw.polygon(self.screen, COLOR_BORDER, points, 1)
+                    except ValueError:
+                        pass
+
+    def _draw_info_panel(self):
+        panel_rect = pygame.Rect(MAP_WIDTH, 0, INFO_PANEL_WIDTH, SCREEN_HEIGHT)
+        pygame.draw.rect(self.screen, COLOR_PANEL, panel_rect)
+        pygame.draw.line(self.screen, (80, 80, 80), (MAP_WIDTH, 0), (MAP_WIDTH, SCREEN_HEIGHT), 2)
+
+        title = self.font_large.render("HoH I — Карта РНР", True, COLOR_TEXT)
+        self.screen.blit(title, (MAP_WIDTH + 10, 10))
+
+        y = 50
+        if self.selected_province:
+            p = self.selected_province
+            owner_name = self._get_owner_name(p)
+            lines = [
+                f"Название: {p.display_name}",
+                f"Владелец: {owner_name}",
+                f"Исходная страна: {p.country}",
+                f"Код: {p.iso_code}",
+                f"Тип: {p.region_type}",
+                f"Площадь: {p.area_km2:,.0f} км²",
+                f"ID: {p.id}",
+                f"Координаты: {p.center_lat:.2f}, {p.center_lon:.2f}",
+            ]
+            for line in lines:
+                text = self.font.render(line, True, COLOR_TEXT)
+                self.screen.blit(text, (MAP_WIDTH + 10, y))
+                y += 22
+        else:
+            text = self.font.render("Кликни по провинции", True, (150, 150, 150))
+            self.screen.blit(text, (MAP_WIDTH + 10, y))
+
+        y = SCREEN_HEIGHT - 120
+        stats = [
+            f"Всего провинций: {len(self.provinces)}",
+            f"Стран HoH I: {len(self.countries)}",
+            f"Масштаб: {self.camera.zoom:.2f}x",
+            "Колёсико — зум",
+            "ПКМ + тянуть — двигать",
+            "ПРОБЕЛ — следующий ход",
+        ]
+        for line in stats:
+            text = self.font.render(line, True, (150, 150, 150))
+            self.screen.blit(text, (MAP_WIDTH + 10, y))
+            y += 20
+
+    def _draw_tooltip(self):
+        if self.hovered_province and self.hovered_province != self.selected_province:
+            p = self.hovered_province
+            owner_name = self._get_owner_name(p)
+            tooltip_text = f"{p.display_name} ({owner_name})"
+            text = self.font.render(tooltip_text, True, (0, 0, 0))
+            mx, my = pygame.mouse.get_pos()
+            rect = text.get_rect()
+            rect.x = mx + 15
+            rect.y = my - 25
+            bg_rect = rect.inflate(10, 10)
+            pygame.draw.rect(self.screen, (255, 255, 200), bg_rect)
+            pygame.draw.rect(self.screen, (0, 0, 0), bg_rect, 1)
+            self.screen.blit(text, rect)
+
+    def _draw_date(self):
+        date_text = self.game_state.get_date_string()
+        text = self.font_large.render(date_text, True, COLOR_TEXT)
+        self.screen.blit(text, (10, 10))
+        hint = self.font_small.render("ПРОБЕЛ — следующий ход (+1 месяц)", True, (150, 150, 150))
+        self.screen.blit(hint, (10, 40))
+
+    def _find_province_at(self, px, py):
+        lon, lat = self._screen_to_geo(px, py)
+        candidates = []
+        for province in self.provinces:
+            bbox = province.get_bounding_box()
+            min_lon, min_lat, max_lon, max_lat = bbox
+            if min_lon <= lon <= max_lon and min_lat <= lat <= max_lat:
+                candidates.append(province)
+        if not candidates:
+            return None
+        return min(candidates, key=lambda p: p.area_km2)
+
+    def _handle_single_event(self, event) -> bool:
+        """Обрабатывает одно событие. Возвращает False если нужно выйти."""
+        if event.type == pygame.QUIT:
+            return False
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_SPACE:
+                self.game_state.advance_turn()
+                print(f"📅 Ход: {self.game_state.get_date_string()}")
+            elif event.key == pygame.K_m and self.music:
+                self.music.toggle_pause()
+            elif event.key == pygame.K_n and self.music:
+                self.music.next_track()
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:
+                px, py = event.pos
+                if px < MAP_WIDTH:
+                    prov = self._find_province_at(px, py)
+                    self.selected_province = prov
+                    if prov:
+                        print(f"🖱️ Клик: {prov.display_name} → {self._get_owner_name(prov)}")
+            elif event.button == 3:
+                self.camera.start_drag(event.pos)
+            elif event.button == 4:
+                self.camera.zoom_at(1.2, event.pos[0], event.pos[1])
+            elif event.button == 5:
+                self.camera.zoom_at(1 / 1.2, event.pos[0], event.pos[1])
+        elif event.type == pygame.MOUSEBUTTONUP:
+            if event.button == 3:
+                self.camera.end_drag()
+        elif event.type == pygame.MOUSEMOTION:
+            px, py = event.pos
+            if px < MAP_WIDTH:
+                self.hovered_province = self._find_province_at(px, py)
+            else:
+                self.hovered_province = None
+            self.camera.move(event.pos)
+        return True
+
+    def _handle_events(self):
+        for event in pygame.event.get():
+            if not self._handle_single_event(event):
+                return False
+        return True
+
+    def run(self):
+        print("🎮 Запуск движка карты...")
+        running = True
+        while running:
+            running = self._handle_events()
+            if not self.game_state.active_event:
+                event = self.game_state.get_next_event()
+                if event:
+                    print(f"🎭 ИВЕНТ: {event['title']}")
+            if self.music:
+                self.music.update()
+            self._draw_ocean()
+            self._draw_provinces()
+            self._draw_info_panel()
+            self._draw_tooltip()
+            self._draw_date()
+            pygame.display.flip()
+            self.clock.tick(FPS)
+        pygame.quit()
+        print("👋 Движок закрыт")
+
+
+if __name__ == "__main__":
+    engine = MapEngine()
+    engine.run()

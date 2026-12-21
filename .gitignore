@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Секреты
+.env
+*.key
+*.secret
+
+# Тяжёлые данные
+models/
+voices/
+processed/
+*.wav
+*.pth
+*.pt
+
+# Сохранения и логи
+saves/
+*.log
+
+# Сборка
+build/
+dist/
+*.exe
+*.spec
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store

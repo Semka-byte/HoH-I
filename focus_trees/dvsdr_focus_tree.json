@@ -1,0 +1,53 @@
+{
+  "tag": "DVSDR",
+  "nodes": [
+    {
+      "id": "dvsdr_root",
+      "name": "Окно в АТР",
+      "desc": "Мы отделились от хаоса РНР. Теперь наш взгляд прикован к Тихому океану.",
+      "x": 0, "y": 0, "cost_days": 70,
+      "prerequisites": [],
+      "effects": { "stability": 10, "political_power_per_day": 1 }
+    },
+    {
+      "id": "pacific_trade",
+      "name": "Тихоокеанское партнёрство",
+      "desc": "Подписание торговых соглашений с Японией, Китаем и Южной Кореей.",
+      "x": -2, "y": 2, "cost_days": 90,
+      "prerequisites": ["dvsdr_root"],
+      "effects": { "relations_JP": 20, "relations_CN": 20, "trade": 30 }
+    },
+    {
+      "id": "social_reforms",
+      "name": "Социальные гарантии",
+      "desc": "Бесплатная медицина, образование и поддержка малого бизнеса. ДВСДР — островок стабильности.",
+      "x": 2, "y": 2, "cost_days": 100,
+      "prerequisites": ["dvsdr_root"],
+      "effects": { "stability": 20, "civilian_factory": 2 }
+    },
+    {
+      "id": "kamchatka_fortress",
+      "name": "Камчатская крепость",
+      "desc": "Тихоокеанский флот РНР перешёл к нам. Мы укрепляем берега от любых посягательств.",
+      "x": 0, "y": 4, "cost_days": 120,
+      "prerequisites": ["pacific_trade", "social_reforms"],
+      "effects": { "army_experience": 50, "core_defense": 20 }
+    },
+    {
+      "id": "democratic_entente",
+      "name": "Демократическая Антанта",
+      "desc": "Мы ищем союзников среди демократических осколков бывшей РНР.",
+      "x": -2, "y": 6, "cost_days": 150,
+      "prerequisites": ["kamchatka_fortress"],
+      "effects": { "relations_Baltics": 30, "alliance_with_Baltics": true }
+    },
+    {
+      "id": "tech_hub_vladivostok",
+      "name": "Технохаб Владивостока",
+      "desc": "Превращение Владивостока в IT-столицу Дальнего Востока.",
+      "x": 2, "y": 6, "cost_days": 150,
+      "prerequisites": ["kamchatka_fortress"],
+      "effects": { "research_slot": 2, "culture": 50 }
+    }
+  ]
+}

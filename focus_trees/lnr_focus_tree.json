@@ -1,0 +1,530 @@
+{
+  "tag": "LNR",
+  "nodes": [
+    {
+      "id": "election_victory",
+      "name": "Победа на выборах",
+      "desc": "Моника побеждает с огромным отрывом. Никто не знает её программу, но она становится символом стабильности. РНР входит в новую эру.",
+      "x": 0,
+      "y": 0,
+      "cost_days": 70,
+      "prerequisites": [],
+      "effects": {
+        "stability": 30,
+        "political_power": 100
+      }
+    },
+    {
+      "id": "transform_rnr_to_lnr",
+      "name": "Трансформация РНР в ЛНР",
+      "desc": "РНР упразднена. Рождается Литературная Народная Республика. Эпоха Моники начинается. 'Книга и серп!' скандирует Москва.",
+      "x": 0,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "election_victory"
+      ],
+      "effects": {
+        "stability": 25,
+        "transforms_country": "LNR",
+        "national_spirit": "literary_revolution"
+      }
+    },
+    {
+      "id": "book_and_sickle",
+      "name": "Книга и серп",
+      "desc": "Лозунг ЛКРНР становится государственным символом. Литература и труд — основа нового общества. Библиотеки открываются круглосуточно.",
+      "x": 0,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "transform_rnr_to_lnr"
+      ],
+      "effects": {
+        "stability": 15,
+        "culture": 50,
+        "national_spirit": "book_and_sickle"
+      }
+    },
+    {
+      "id": "cultural_hegemony",
+      "name": "Культурная гегемония",
+      "desc": "ЛНР становится центром мировой культуры. Поэты, писатели, художники стекаются в Москву. Но те, кто не согласен с линией партии, исчезают.",
+      "x": 0,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "book_and_sickle"
+      ],
+      "effects": {
+        "stability": 20,
+        "culture": 80,
+        "political_power": -10
+      }
+    },
+    {
+      "id": "total_literary_revolution",
+      "name": "Тотальная литературная революция",
+      "desc": "Моника объявляет о завершении культурной революции. Каждый гражданин обязан читать минимум одну книгу в неделю. Те, кто отказывается, отправляются на перевоспитание.",
+      "x": 0,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "cultural_hegemony"
+      ],
+      "effects": {
+        "stability": 30,
+        "culture": 100,
+        "triggers_event": "monika_era_begins"
+      }
+    },
+    {
+      "id": "export_revolutionary_literature",
+      "name": "Экспорт революционной литературы",
+      "desc": "Книги Моники переводятся на десятки языков. ЛНР начинает культурную экспансию. Мир читает, мир меняется.",
+      "x": -2,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "election_victory"
+      ],
+      "effects": {
+        "relations_all": 20,
+        "culture": 30
+      }
+    },
+    {
+      "id": "literary_attaches",
+      "name": "Литературные атташе",
+      "desc": "Посольства ЛНР получают новых сотрудников — поэтов и писателей. Их задача — распространять идеологию через культуру.",
+      "x": -2,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "export_revolutionary_literature"
+      ],
+      "effects": {
+        "diplomacy_slot": 1,
+        "culture": 40
+      }
+    },
+    {
+      "id": "international_poetry_festival",
+      "name": "Международный фестиваль поэзии",
+      "desc": "Москва принимает крупнейший поэтический фестиваль в истории. Тысячи поэтов со всего мира. ЛНР показывает свою мягкую силу.",
+      "x": -2,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "literary_attaches"
+      ],
+      "effects": {
+        "relations_all": 30,
+        "culture": 60
+      }
+    },
+    {
+      "id": "cultural_hegemony_over_sso",
+      "name": "Культурная гегемония над ССО",
+      "desc": "Хан Орды начинает читать Пушкина. Орда медленно попадает под культурное влияние ЛНР. Моника улыбается.",
+      "x": -2,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "international_poetry_festival"
+      ],
+      "effects": {
+        "relations_SSO": 40,
+        "culture": 70
+      }
+    },
+    {
+      "id": "world_literary_revolution",
+      "name": "Мировая литературная революция",
+      "desc": "ЛНР объявляет о начале глобальной культурной революции. Все страны должны принять 'литературный коммунизм'. Это вызов всему миру.",
+      "x": -2,
+      "y": 10,
+      "cost_days": 200,
+      "prerequisites": [
+        "cultural_hegemony_over_sso"
+      ],
+      "mutually_exclusive": [
+        "military_expansion"
+      ],
+      "effects": {
+        "relations_all": 50,
+        "culture": 100,
+        "triggers_event": "global_revolution"
+      }
+    },
+    {
+      "id": "ministry_of_literary_truth",
+      "name": "Министерство литературной правды",
+      "desc": "Создаётся орган, контролирующий всю литературу в стране. Ни одна книга не выходит без одобрения министерства.",
+      "x": 2,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "election_victory"
+      ],
+      "effects": {
+        "stability": 10,
+        "political_power": -10,
+        "culture": 20
+      }
+    },
+    {
+      "id": "ban_disloyal_literature",
+      "name": "Запрет нелояльной литературы",
+      "desc": "Книги, не соответствующие линии партии, изымаются из библиотек. Авторы арестовываются. Цензура работает.",
+      "x": 2,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "ministry_of_literary_truth"
+      ],
+      "effects": {
+        "stability": 15,
+        "relations_West": -20
+      }
+    },
+    {
+      "id": "rewrite_history",
+      "name": "Переписывание истории",
+      "desc": "Учебники истории переписываются. РНР всегда была ЛНР. Моника всегда была лидером. Диссиденты исчезают.",
+      "x": 2,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "ban_disloyal_literature"
+      ],
+      "effects": {
+        "stability": 20,
+        "culture": 50,
+        "relations_all": -30
+      }
+    },
+    {
+      "id": "literary_purges",
+      "name": "Литературные чистки",
+      "desc": "Массовые аресты писателей, поэтов, интеллектуалов. Те, кто не согласен с Моникой, отправляются в лагеря перевоспитания.",
+      "x": 2,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "rewrite_history"
+      ],
+      "effects": {
+        "stability": 25,
+        "political_power": -40
+      }
+    },
+    {
+      "id": "total_mind_control",
+      "name": "Тотальный контроль над умами",
+      "desc": "Каждый гражданин обязан читать одобренные партией книги. Те, кто отказывается, исчезают. Моника контролирует мысли.",
+      "x": 2,
+      "y": 10,
+      "cost_days": 200,
+      "prerequisites": [
+        "literary_purges"
+      ],
+      "mutually_exclusive": [
+        "freedom_of_speech"
+      ],
+      "effects": {
+        "stability": 30,
+        "culture": 80,
+        "national_spirit": "total_control"
+      }
+    },
+    {
+      "id": "military_poetry",
+      "name": "Военная поэзия",
+      "desc": "Армия начинает изучать боевые гимны. Солдаты читают стихи перед боем. Мораль растёт.",
+      "x": -4,
+      "y": 2,
+      "cost_days": 90,
+      "prerequisites": [
+        "election_victory"
+      ],
+      "effects": {
+        "war_support": 10,
+        "army_experience": 20
+      }
+    },
+    {
+      "id": "battle_hymns",
+      "name": "Боевые гимны",
+      "desc": "Создаются новые военные песни, прославляющие Монику и литературный коммунизм. Армия поёт перед атакой.",
+      "x": -4,
+      "y": 4,
+      "cost_days": 120,
+      "prerequisites": [
+        "military_poetry"
+      ],
+      "effects": {
+        "war_support": 15,
+        "army_experience": 30
+      }
+    },
+    {
+      "id": "literary_mobilization",
+      "name": "Литературная мобилизация",
+      "desc": "Писатели и поэты мобилизуются в армию. Они пишут пропагандистские материалы для солдат. Культура служит войне.",
+      "x": -4,
+      "y": 6,
+      "cost_days": 150,
+      "prerequisites": [
+        "battle_hymns"
+      ],
+      "effects": {
+        "war_support": 20,
+        "army_experience": 50,
+        "military_factory": 2
+      }
+    },
+    {
+      "id": "poetic_divisions",
+      "name": "Поэтические дивизии",
+      "desc": "Формируются элитные части, состоящие из поэтов и писателей. Они сражаются с книгами в руках. Это безумие, но это работает.",
+      "x": -4,
+      "y": 8,
+      "cost_days": 180,
+      "prerequisites": [
+        "literary_mobilization"
+      ],
+      "effects": {
+        "war_support": 25,
+        "army_experience": 100,
+        "add_elite_divisions": 3
+      }
+    },
+    {
+      "id": "cultural_blitzkrieg",
+      "name": "Культурный блицкриг",
+      "desc": "Моника объявляет о начале культурной войны. ЛНР будет побеждать не танками, а идеями. Но если идеи не работают — танки тоже есть.",
+      "x": -4,
+      "y": 10,
+      "cost_days": 200,
+      "prerequisites": [
+        "poetic_divisions"
+      ],
+      "mutually_exclusive": [
+        "peaceful_expansion"
+      ],
+      "effects": {
+        "war_support": 30,
+        "army_experience": 150,
+        "triggers_event": "cultural_war"
+      }
+    },
+    {
+      "id": "recognize_founders",
+      "name": "Признание основателей",
+      "desc": "Четвёрка японских туристов официально признаётся основателями ЛКРНР. Они получают государственные награды и влияние.",
+      "x": 4,
+      "y": 2,
+      "cost_days": 70,
+      "prerequisites": [
+        "election_victory"
+      ],
+      "effects": {
+        "stability": 10,
+        "political_power": 20
+      }
+    },
+    {
+      "id": "ministry_of_culture_japanese",
+      "name": "Министерство культуры под контролем японцев",
+      "desc": "Четвёрка японцев получает контроль над Министерством культуры. Они начинают реформы, вдохновлённые японским эстетизмом.",
+      "x": 4,
+      "y": 4,
+      "cost_days": 100,
+      "prerequisites": [
+        "recognize_founders"
+      ],
+      "effects": {
+        "research_slot": 1,
+        "culture": 40
+      }
+    },
+    {
+      "id": "japanese_russian_cultural_exchange",
+      "name": "Японско-русский культурный обмен",
+      "desc": "ЛНР устанавливает культурные связи с Японией. Поэты путешествуют между странами. Моника надеется на дипломатическое признание.",
+      "x": 4,
+      "y": 6,
+      "cost_days": 130,
+      "prerequisites": [
+        "ministry_of_culture_japanese"
+      ],
+      "effects": {
+        "relations_JP": 30,
+        "culture": 50
+      }
+    },
+    {
+      "id": "four_as_shadow_government",
+      "name": "Четвёрка как теневое правительство",
+      "desc": "Четыре японки становятся серыми кардиналами ЛНР. Их влияние огромно, но скрыто от глаз народа. Моника доверяет им всё.",
+      "x": 4,
+      "y": 8,
+      "cost_days": 160,
+      "prerequisites": [
+        "japanese_russian_cultural_exchange"
+      ],
+      "effects": {
+        "stability": 20,
+        "political_power": 60,
+        "shadow_government": true
+      }
+    },
+    {
+      "id": "founders_legacy",
+      "name": "Наследие основателей",
+      "desc": "Четвёрка японцев становится легендой. Их имена знают все. Они — символ литературной революции. Моника благодарна им.",
+      "x": 4,
+      "y": 10,
+      "cost_days": 190,
+      "prerequisites": [
+        "four_as_shadow_government"
+      ],
+      "effects": {
+        "stability": 25,
+        "culture": 80,
+        "national_spirit": "four_founders"
+      }
+    },
+    {
+      "id": "literary_neutrality_declaration",
+      "name": "Декларация о литературном нейтралитете",
+      "desc": "ЛНР объявляет о нейтралитете. Мы не вмешиваемся в дела других стран, но распространяем культуру.",
+      "x": 0,
+      "y": 10,
+      "cost_days": 90,
+      "prerequisites": [
+        "total_literary_revolution"
+      ],
+      "effects": {
+        "relations_all": 10
+      }
+    },
+    {
+      "id": "attempt_dialogue_with_ni",
+      "name": "Попытка диалога с НИ",
+      "desc": "Моника предлагает Семёну I переговоры. Два лидера, две идеологии, но возможно ли сотрудничество?",
+      "x": -1,
+      "y": 12,
+      "cost_days": 120,
+      "prerequisites": [
+        "literary_neutrality_declaration"
+      ],
+      "mutually_exclusive": [
+        "deny_ni"
+      ],
+      "effects": {
+        "relations_NI": 20
+      }
+    },
+    {
+      "id": "deny_ni",
+      "name": "Отрицание НИ",
+      "desc": "Моника объявляет Семёна I врагом литературной революции. НИ — пережиток прошлого. ЛНР — будущее.",
+      "x": 1,
+      "y": 12,
+      "cost_days": 120,
+      "prerequisites": [
+        "literary_neutrality_declaration"
+      ],
+      "mutually_exclusive": [
+        "attempt_dialogue_with_ni"
+      ],
+      "effects": {
+        "relations_NI": -30,
+        "war_support": 20
+      }
+    },
+    {
+      "id": "alliance_with_sso",
+      "name": "Союз с ССО",
+      "desc": "Хан Орды принимает культурное влияние ЛНР. ССО и ЛНР формируют альянс. Орда читает Пушкина, ЛНР получает ресурсы.",
+      "x": 0,
+      "y": 14,
+      "cost_days": 150,
+      "prerequisites": [
+        "attempt_dialogue_with_ni"
+      ],
+      "effects": {
+        "relations_SSO": 40,
+        "alliance_with_SSO": true
+      }
+    },
+    {
+      "id": "isolate_dvsdr",
+      "name": "Изоляция ДВСДР",
+      "desc": "ДВСДР отказывается признавать культурную гегемонию ЛНР. Моника объявляет их изоляцию. ДВСДР остаётся один.",
+      "x": 0,
+      "y": 16,
+      "cost_days": 180,
+      "prerequisites": [
+        "alliance_with_sso"
+      ],
+      "effects": {
+        "relations_DVSDR": -40,
+        "war_support": 10
+      }
+    },
+    {
+      "id": "letter_from_novosibirsk",
+      "name": "Письмо из Новосибирска",
+      "desc": "Семён I предлагает Монике невозможное: не капитуляцию, а союз. Два трона, две идеологии, одна Империя. Моника размышляет.",
+      "x": 0,
+      "y": 14,
+      "cost_days": 200,
+      "prerequisites": [
+        "attempt_dialogue_with_ni"
+      ],
+      "requires_focus_from_ni": "dual_monarchy_proposal",
+      "effects": {
+        "relations_NI": 100,
+        "triggers_event": "monika_considers_crown"
+      }
+    },
+    {
+      "id": "accept_crown",
+      "name": "Принятие короны",
+      "desc": "Моника принимает предложение Семёна I. ЛНР вливается в состав Дуалистической Империи. Два лидера, одна судьба.",
+      "x": 0,
+      "y": 16,
+      "cost_days": 150,
+      "prerequisites": [
+        "letter_from_novosibirsk"
+      ],
+      "effects": {
+        "stability": 50,
+        "culture": 150,
+        "annexed_by_dual_monarchy": true
+      }
+    },
+    {
+      "id": "two_thrones",
+      "name": "Два трона",
+      "desc": "Семён I правит из Новосибирска, Моника — из Москвы. Идеальный баланс стали и слова. Дуалистическая Империя рождается.",
+      "x": 0,
+      "y": 18,
+      "cost_days": 100,
+      "prerequisites": [
+        "accept_crown"
+      ],
+      "effects": {
+        "stability": 25,
+        "war_support": 25,
+        "political_power": 50,
+        "manpower": 100000,
+        "civilian_factory": 5,
+        "military_factory": 5
+      }
+    }
+  ]
+}
