@@ -4,6 +4,8 @@ map_engine.py — Движок отрисовки карты HoH I (пре-бе�
 """
 import pygame
 import math
+from datetime import datetime
+from typing import Tuple
 from data_loader import load_provinces
 from country import create_hoh_countries
 from game_state import GameState
@@ -36,6 +38,16 @@ HOH_COLORS = {
     'EE': (100, 180, 220),
     'NEUTRAL': (128, 128, 128),
 }
+
+# Даты ключевых событий лора (для перекраски по дате).
+DATE_SSO_SECESSION = datetime(2027, 1, 15)
+DATE_NI_PROCLAIMED = datetime(2027, 11, 24)
+DATE_RNR_TO_LNR = datetime(2030, 12, 1)
+
+# Претензия НИ на Хакасию: красная рамка вокруг спорной провинции.
+CLAIM_FLAG = 'ni_claims_khakassia'
+CLAIM_BORDER_COLOR = (255, 0, 0)
+CLAIM_BORDER_WIDTH = 2
 
 
 def simplify_polygon(coords, tolerance=0.3):
@@ -179,9 +191,159 @@ class MapEngine:
     def _screen_to_geo(self, px, py):
         return self.projection.screen_to_geo(px, py, self.camera)
 
-    def _get_province_color(self, province):
+    # ------------------------------------------------------------------
+    # Спорные территории: определение провинций и флаги
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _province_iso_code(province) -> str:
+        """Региональный ISO-код провинции (RU-KK, RU-AL, RU-ALT, RU-KYA).
+
+        В data_loader поле iso_code хранит двухбуквенный код страны (iso_a2),
+        поэтому сначала проверяем возможное поле iso_3166_2, затем iso_code.
+        """
+        for attr in ('iso_3166_2', 'iso_code'):
+            value = getattr(province, attr, None)
+            if isinstance(value, str):
+                code = value.strip().upper()
+                if code.startswith('RU-'):
+                    return code
+        return ''
+
+    @staticmethod
+    def _province_names(province) -> Tuple[str, str]:
+        """Возвращает русское и латинское название провинции (fallback)."""
+        name_ru = getattr(province, 'name_ru', None) or ''
+        name = getattr(province, 'name', None) or ''
+        return str(name_ru), str(name)
+
+    @classmethod
+    def _is_khakassia(cls, province) -> bool:
+        """Хакасия — спорная территория с претензией НИ."""
+        if cls._province_iso_code(province) == 'RU-KK':
+            return True
+        name_ru, name = cls._province_names(province)
+        return ('Хакас' in name_ru or 'Хакас' in name
+                or name.strip().lower() == 'khakass')
+
+    @classmethod
+    def _is_altai(cls, province) -> bool:
+        """Республика Алтай (RU-AL) и Алтайский край (RU-ALT)."""
+        code = cls._province_iso_code(province)
+        if code in ('RU-AL', 'RU-ALT'):
+            return True
+        name_ru, name = cls._province_names(province)
+        name_lower = name.lower()
+        return ('Алтай' in name_ru or 'Алтай' in name
+                or 'altay' in name_lower or 'altai' in name_lower)
+
+    @classmethod
+    def _is_krasnoyarsk(cls, province) -> bool:
+        """Красноярский край (RU-KYA) — целиком уходит ССО."""
+        if cls._province_iso_code(province).startswith('RU-KYA'):
+            return True
+        name_ru, name = cls._province_names(province)
+        return ('Красноярск' in name_ru or 'Красноярск' in name
+                or 'krasnoyarsk' in name.lower())
+
+    def _has_flag(self, flag: str) -> bool:
+        """Проверяет наличие флага в game_state.flags."""
+        flags = getattr(self.game_state, 'flags', None)
+        if flags is None:
+            return False
+        try:
+            return flag in flags
+        except TypeError:
+            return False
+
+    def _khakassia_owner(self) -> str:
+        """Текущий владелец Хакасии из game_state (по умолчанию 'LNR')."""
+        return str(getattr(self.game_state, 'khakassia_owner', 'LNR') or 'LNR')
+
+    def _has_ni_claim(self, province) -> bool:
+        """Активна ли претензия НИ на Хакасию.
+
+        Нужны: провинция — Хакасия, флаг ni_claims_khakassia установлен,
+        и контроль ещё не перешёл к НИ (owner != 'NI' и нет флага сделки).
+        """
+        if not self._is_khakassia(province):
+            return False
+        if not self._has_flag(CLAIM_FLAG):
+            return False
+        if self._khakassia_owner() == 'NI':
+            return False
+        return not self._has_flag('khakassia_peacefully_acquired')
+
+    # ------------------------------------------------------------------
+    # Цвета провинций
+    # ------------------------------------------------------------------
+    def _get_province_color(self, province) -> Tuple[int, int, int]:
+        """Цвет провинции с учётом дат лора и спорных территорий.
+
+        Хакасия: НИ (золото) только после перехода по сделке
+        (khakassia_owner == 'NI' или флаг khakassia_peacefully_acquired),
+        иначе РНР (синий) до 01.12.2030 и ЛНР (малиновый) после.
+        Алтай и Красноярский край красятся по датам событий.
+        Остальные провинции — через game_state.get_owner_tag().
+        """
+        if self._is_khakassia(province):
+            if (self._khakassia_owner() == 'NI'
+                    or self._has_flag('khakassia_peacefully_acquired')):
+                return HOH_COLORS['NI']
+            if self.game_state.current_date >= DATE_RNR_TO_LNR:
+                return HOH_COLORS['LNR']
+            return HOH_COLORS['RNR']
+
+        if self._is_altai(province) and self.game_state.current_date >= DATE_NI_PROCLAIMED:
+            return HOH_COLORS['NI']
+
+        if (self._is_krasnoyarsk(province)
+                and self.game_state.current_date >= DATE_SSO_SECESSION):
+            return HOH_COLORS['SSO']
+
         tag = self.game_state.get_owner_tag(province)
         return HOH_COLORS.get(tag, HOH_COLORS['NEUTRAL'])
+
+    def _draw_claim_border(self, province) -> None:
+        """Рисует красную рамку претензии НИ вокруг Хакасии (2px).
+
+        Рамка показывается, пока провинция остаётся спорной: флаг
+        ni_claims_khakassia установлен, а контроль ещё не перешёл к НИ.
+        """
+        if province is None or not self._has_ni_claim(province):
+            return
+
+        geom = province.geometry
+        geom_type = geom.get('type', '')
+        geom_coords = geom.get('coordinates', [])
+        polygons = []
+        if geom_type == 'Polygon':
+            polygons = [geom_coords]
+        elif geom_type == 'MultiPolygon':
+            polygons = geom_coords
+        else:
+            return
+
+        tolerance = 0.3 / self.camera.zoom
+        for polygon in polygons:
+            outer_ring = polygon[0] if polygon else []
+            if len(outer_ring) < 3:
+                continue
+            simplified = simplify_polygon(outer_ring, tolerance)
+            points = polygon_to_screen(self, simplified)
+            if len(points) < 3:
+                continue
+            xs = [p[0] for p in points]
+            ys = [p[1] for p in points]
+            if (max(xs) < 0 or min(xs) > MAP_WIDTH or
+                    max(ys) < 0 or min(ys) > MAP_HEIGHT):
+                continue
+            try:
+                pygame.draw.lines(
+                    self.screen, CLAIM_BORDER_COLOR, True, points,
+                    CLAIM_BORDER_WIDTH
+                )
+            except ValueError:
+                pass
 
     def _get_owner_name(self, province):
         return self.game_state.get_owner_name(province)
@@ -227,6 +389,10 @@ class MapEngine:
                     except ValueError:
                         pass
 
+        # Рамки претензий (Хакасия) рисуем поверх провинций
+        for province in self.provinces:
+            self._draw_claim_border(province)
+
     def _draw_info_panel(self):
         panel_rect = pygame.Rect(MAP_WIDTH, 0, INFO_PANEL_WIDTH, SCREEN_HEIGHT)
         pygame.draw.rect(self.screen, COLOR_PANEL, panel_rect)
@@ -249,6 +415,8 @@ class MapEngine:
                 f"ID: {p.id}",
                 f"Координаты: {p.center_lat:.2f}, {p.center_lon:.2f}",
             ]
+            if self._has_ni_claim(p):
+                lines.insert(2, "⚠️ Территориальная претензия НИ")
             for line in lines:
                 text = self.font.render(line, True, COLOR_TEXT)
                 self.screen.blit(text, (MAP_WIDTH + 10, y))

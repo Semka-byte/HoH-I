@@ -3,7 +3,7 @@ game_state.py — Состояние игры HoH I + таймлайн расп�
 Добавлено: режим наблюдателя, выбор страны, ивент за 0.5 года до выборов
 """
 from datetime import datetime, timedelta
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Set
 
 
 # =============================================================================
@@ -30,15 +30,15 @@ TIMELINE = [
     },
     {
         'date': datetime(2027, 11, 10),
-        'id': 'ni_proclaimed',
-        'title': 'Провозглашение НИ',
-        'desc': 'Глава СФО Семён объявляет о создании Новосибирской Империи. Новосибирская область, Алтай, Томская, Кемеровская, Омская области и Павлодар (Казахстан) присоединяются к НИ.',
-    },
-    {
-        'date': datetime(2027, 11, 20),
         'id': 'duma_elections',
         'title': 'Выборы в ГосДуму РНР',
         'desc': 'Моника побеждает с огромным отрывом. Партия "Огурец" — на 5-м месте. "Пенсионеры РНР" снова не прошли барьер.',
+    },
+    {
+        'date': datetime(2027, 11, 24),
+        'id': 'ni_proclaimed',
+        'title': 'Провозглашение НИ',
+        'desc': 'Глава СФО Семён объявляет о создании Новосибирской Империи. Новосибирская область, Алтай, Томская, Кемеровская, Омская области и Павлодар (Казахстан) присоединяются к НИ.',
     },
     {
         'date': datetime(2030, 5, 1),  # ✅ За 0.5 года до президентских выборов
@@ -87,6 +87,12 @@ class GameState:
 
         # === СКОРОСТЬ ИГРЫ ===
         self.game_speed: int = 1
+
+        # === ФЛАГИ И ТЕРРИТОРИИ ===
+        # НИ претендует на Хакасию, но контролирует её не автоматически:
+        # khakassia_owner меняется только по событиям (например, обмен Кравцова).
+        self.flags: Set[str] = {'ni_claims_khakassia'}
+        self.khakassia_owner: str = 'LNR'
 
         # === ФОКУСЫ ===
         self.completed_focuses: set = set()
@@ -168,6 +174,15 @@ class GameState:
 
         name_ru = province.name_ru
 
+        # Хакасия — спорная территория: фактически под контролем РНР/ЛНР,
+        # НИ имеет претензию. Контроль переходит к НИ только после сделки
+        # (khakassia_owner == 'NI') или при флаге khakassia_peacefully_acquired.
+        if name_ru in ('Хакасия', 'Республика Хакасия'):
+            if (self.khakassia_owner == 'NI'
+                    or 'khakassia_peacefully_acquired' in self.flags):
+                return 'NI'
+            return 'LNR' if self.current_date >= datetime(2030, 12, 1) else 'RNR'
+
         # ДВСДР: откалывается 1 декабря 2026
         dvsdr_names = {
             'Камчатский край', 'Приморский край', 'Хабаровский край',
@@ -186,14 +201,15 @@ class GameState:
         if name_ru in sso_names:
             return 'SSO' if self.current_date >= datetime(2027, 1, 15) else 'RNR'
 
-        # НИ: провозглашается 10 ноября 2027
+        # НИ: провозглашается 24 ноября 2027
+        # (Хакасия сюда не входит — она спорная, см. отдельную ветку выше)
         ni_names = {
             'Новосибирская область', 'Республика Алтай', 'Алтайский край',
             'Томская область', 'Кемеровская область', 'Омская область',
-            'Павлодарская область', 'Республика Хакасия',
+            'Павлодарская область',
         }
         if name_ru in ni_names:
-            return 'NI' if self.current_date >= datetime(2027, 11, 10) else 'RNR'
+            return 'NI' if self.current_date >= datetime(2027, 11, 24) else 'RNR'
 
         # ЛНР: трансформация РНР 1 декабря 2030
         if base_tag == 'RNR':

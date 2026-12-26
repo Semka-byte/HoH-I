@@ -13,16 +13,23 @@ RNR_COUNTRIES = ('Russia', 'Belarus', 'Kazakhstan',
 
 DEFAULT_GEOJSON = Path(__file__).parent / "rnr_regional_map.geojson"
 
+# Возможные имена ключа регионального ISO-кода в properties GeoJSON.
+ISO_3166_2_KEYS = ('iso_3166_2', 'iso3166_2', 'adm2_code', 'iso_3166_2_code')
+
 
 class Province:
     def __init__(self, fid: int, name: str, name_ru: str, country: str,
                  iso_code: str, region_type: str, area_km2: float,
-                 center_lat: float, center_lon: float, geometry: dict):
+                 center_lat: float, center_lon: float, geometry: dict,
+                 iso_3166_2: str = ''):
         self.id = fid
         self.name = name or ""
         self.name_ru = name_ru or name or ""
         self.country = country
         self.iso_code = iso_code
+        # Региональный ISO-код (например RU-KK, RU-AL, RU-ALT, RU-KYA).
+        # Может отсутствовать в GeoJSON — тогда остаётся пустая строка.
+        self.iso_3166_2 = (iso_3166_2 or '').strip().upper()
         self.region_type = region_type or "Unknown"
         self.area_km2 = area_km2
         self.center_lat = center_lat
@@ -63,6 +70,7 @@ class Province:
         return {
             'id': self.id, 'name': self.name, 'name_ru': self.name_ru,
             'country': self.country, 'iso_code': self.iso_code,
+            'iso_3166_2': self.iso_3166_2,
             'type': self.region_type, 'area_km2': self.area_km2,
             'center': {'lat': self.center_lat, 'lon': self.center_lon},
             'owner': self.owner,
@@ -154,6 +162,16 @@ def load_provinces(
         name_ru = safe_str(props.get('name_ru'))
         admin = safe_str(props.get('admin'))
         iso_a2 = safe_str(props.get('iso_a2'))
+
+        # Региональный ISO-код: берём первый непустой ключ из известных,
+        # отсутствующие ключи и пустые значения игнорируем.
+        iso_3166_2 = ''
+        for iso_key in ISO_3166_2_KEYS:
+            candidate = safe_str(props.get(iso_key))
+            if candidate:
+                iso_3166_2 = candidate.upper()
+                break
+
         region_type = safe_str(props.get('type'))
         area_sqkm = safe_num(props.get('area_sqkm'), 0)
         lat = safe_num(props.get('latitude'), 0)
@@ -188,7 +206,8 @@ def load_provinces(
             fid=fid, name=name, name_ru=name_ru, country=admin,
             iso_code=iso_a2, region_type=region_type, 
             area_km2=round(area, 2),
-            center_lat=float(lat), center_lon=float(lon), geometry=geom
+            center_lat=float(lat), center_lon=float(lon), geometry=geom,
+            iso_3166_2=iso_3166_2
         )
         provinces.append(province)
     
