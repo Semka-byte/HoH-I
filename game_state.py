@@ -100,9 +100,17 @@ class GameState:
         self.focus_progress: float = 0.0
 
         # === ИВЕНТЫ ===
+        # triggered_events — журнал ивентов, когда-либо поставленных в очередь.
+        # shown_events — единый набор показанных/поставленных в очередь id:
+        # используется EventSystem, main.py и очередью для защиты от повторов.
         self.triggered_events: List[str] = []
+        self.shown_events: Set[str] = set()
         self.pending_events: List[Dict] = []
         self.active_event: Optional[Dict] = None
+        # id ивентов, только что добавленных через trigger_event(): нужны,
+        # чтобы get_next_event() отличил свежий ивент от уже показанного
+        # дубля (EventSystem помечает id в shown_events сразу при постановке).
+        self._fresh_event_ids: Set[str] = set()
 
         # === МАППИНГ ПРОВИНЦИЯ → ВЛАДЕЛЕЦ ===
         self._province_map: Dict[int, str] = {}
@@ -111,7 +119,11 @@ class GameState:
         self._province_map = province_map
 
     def select_country(self, country_code: str) -> None:
-        """Игрок выбирает страну"""
+        """Игрок выбирает страну и окончательно выходит из режима наблюдателя.
+
+        observer_mode = False обязателен: иначе main.force_country_choice()
+        будет повторно ставить event_country_choice после каждого хода.
+        """
         self.player_country = country_code
         self.player_country_chosen = True
         self.observer_mode = False
@@ -129,8 +141,11 @@ class GameState:
         if not self.observer_mode:
             self.political_power += 1.5 * (days / 30)
 
-        # Проверяем таймлайн
-        self._check_timeline()
+        # Сюжетные ивенты теперь ставит в очередь EventSystem.check_daily()
+        # из main.py. Старый TIMELINE с теми же событиями (game_start,
+        # choose_country, rnr_to_lnr и т.д.) не запускаем, иначе каждый
+        # сюжетный ивент дублировался бы вторым, «таймлайнным» ивентом.
+        # self._check_timeline()
 
     def _check_timeline(self) -> None:
         """Проверяет, не наступило ли время для события"""
@@ -139,21 +154,80 @@ class GameState:
                 if self.current_date >= event['date']:
                     self._trigger_event(event)
 
-    def _trigger_event(self, event: Dict) -> None:
-        """Активирует событие"""
-        self.triggered_events.append(event['id'])
+    @staticmethod
+    def _event_id(event: Optional[Dict]) -> str:
+        """Возвращает нормализованный id ивента (пустую строку, если его нет)."""
+        if not isinstance(event, dict):
+            return ''
+        raw_id = event.get('id')
+        return str(raw_id).strip() if raw_id is not None else ''
+
+    def trigger_event(self, event: Dict) -> bool:
+        """Ставит ивент в очередь, если он ещё не показывался и не в очереди.
+
+        Возвращает True, если ивент действительно добавлен в pending_events.
+        """
+        if not isinstance(event, dict):
+            return False
+
+        event_id = self._event_id(event)
+        if event_id:
+            # shown_events — единый источник правды: уже показанный ивент
+            # (или уже поставленный EventSystem в shown_events) не дублируем.
+            if event_id in self.shown_events:
+                return False
+            if (self.active_event is not None
+                    and self._event_id(self.active_event) == event_id):
+                return False
+            if any(self._event_id(queued) == event_id
+                   for queued in self.pending_events):
+                return False
+
+            if event_id not in self.triggered_events:
+                self.triggered_events.append(event_id)
+            self._fresh_event_ids.add(event_id)
+
         self.pending_events.append(event)
-        print(f"📅 [{self.current_date.strftime('%d.%m.%Y')}] {event['title']}")
+        return True
+
+    def _trigger_event(self, event: Dict) -> None:
+        """Совместимость со старым приватным именем trigger_event()."""
+        self.trigger_event(event)
 
     def get_next_event(self) -> Optional[Dict]:
-        """Берёт следующий ивент из очереди"""
-        if self.pending_events:
-            self.active_event = self.pending_events.pop(0)
-            return self.active_event
+        """Берёт следующий валидный ивент из очереди.
+
+        Ивенты, чей id уже есть в shown_events, пропускаются (защита от
+        дублей в pending_events). Свежий ивент, только что поставленный
+        trigger_event(), показывается один раз и также отмечается в shown_events.
+        """
+        while self.pending_events:
+            event = self.pending_events.pop(0)
+            event_id = self._event_id(event)
+
+            if event_id:
+                is_fresh = event_id in self._fresh_event_ids
+                self._fresh_event_ids.discard(event_id)
+                if event_id in self.shown_events and not is_fresh:
+                    continue
+                self.shown_events.add(event_id)
+
+            self.active_event = event
+            return event
+
         return None
 
     def close_event(self) -> None:
-        """Закрывает текущий ивент"""
+        """Закрывает текущий ивент, сохраняя отметку «показан».
+
+        Ивент НЕ возвращается в pending_events; его id остаётся в
+        shown_events, чтобы он не всплыл повторно.
+        """
+        event = self.active_event
+        event_id = self._event_id(event)
+        if event_id:
+            self.shown_events.add(event_id)
+            self._fresh_event_ids.discard(event_id)
         self.active_event = None
 
     def get_date_string(self) -> str:
