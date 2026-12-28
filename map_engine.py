@@ -28,7 +28,7 @@ COLOR_PANEL = (40, 40, 50)
 HOH_COLORS = {
     'NI': (255, 215, 0),
     'LNR': (220, 50, 100),
-    'RNR': (50, 100, 220),
+    'RNR': (0, 0, 128),
     'SSO': (128, 0, 128),
     'DVSDR': (255, 140, 0),
     'BY': (50, 150, 50),
@@ -522,10 +522,6 @@ class MapEngine:
         running = True
         while running:
             running = self._handle_events()
-            if not self.game_state.active_event:
-                event = self.game_state.get_next_event()
-                if event:
-                    print(f"🎭 ИВЕНТ: {event['title']}")
             if self.music:
                 self.music.update()
             self._draw_ocean()
