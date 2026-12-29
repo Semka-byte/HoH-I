@@ -89,9 +89,10 @@ class GameState:
         self.game_speed: int = 1
 
         # === ФЛАГИ И ТЕРРИТОРИИ ===
-        # НИ претендует на Хакасию, но контролирует её не автоматически:
+        # Претензия НИ на Хакасию (флаг ni_claims_khakassia) появляется
+        # только после ивента event_ni_proclamation (24.11.2027).
         # khakassia_owner меняется только по событиям (например, обмен Кравцова).
-        self.flags: Set[str] = {'ni_claims_khakassia'}
+        self.flags: Set[str] = set()
         self.khakassia_owner: str = 'LNR'
 
         # === ФОКУСЫ ===

@@ -109,21 +109,24 @@ class Projection:
         self.height = height
         avg_lat = (min_lat + max_lat) / 2
         self.lon_scale = math.cos(math.radians(avg_lat))
+        self.phys_w = (max_lon - min_lon) * self.lon_scale
+        self.phys_h = (max_lat - min_lat)
+        self.fit = min(width / self.phys_w, height / self.phys_h)
 
     def lon_to_x(self, lon):
-        return (lon - self.min_lon) / (self.max_lon - self.min_lon) * self.width
+        return (lon - self.min_lon) * self.lon_scale * self.fit
 
     def lat_to_y(self, lat):
-        return (self.max_lat - lat) / (self.max_lat - self.min_lat) * self.height
+        return (self.max_lat - lat) * self.fit
 
     def geo_to_screen(self, lon, lat, camera):
-        x = self.lon_to_x(lon) * self.lon_scale * camera.zoom + camera.offset_x
+        x = self.lon_to_x(lon) * camera.zoom + camera.offset_x
         y = self.lat_to_y(lat) * camera.zoom + camera.offset_y
         return int(x), int(y)
 
     def screen_to_geo(self, px, py, camera):
-        lon = ((px - camera.offset_x) / (camera.zoom * self.lon_scale)) / self.width * (self.max_lon - self.min_lon) + self.min_lon
-        lat = self.max_lat - ((py - camera.offset_y) / camera.zoom) / self.height * (self.max_lat - self.min_lat)
+        lon = ((px - camera.offset_x) / camera.zoom) / (self.lon_scale * self.fit) + self.min_lon
+        lat = self.max_lat - ((py - camera.offset_y) / camera.zoom) / self.fit
         return lon, lat
 
 
@@ -134,7 +137,7 @@ class MapEngine:
             pygame.font.init()
 
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-        pygame.display.set_caption("HoH I — Карта РНР (пре-бета v0.2)")
+        pygame.display.set_caption("History of Homeland I")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.SysFont('Arial', 14)
         self.font_large = pygame.font.SysFont('Arial', 20)
@@ -180,10 +183,9 @@ class MapEngine:
         )
 
     def _center_camera(self):
-        cx = self.projection.lon_to_x((self.projection.min_lon + self.projection.max_lon) / 2)
-        cy = self.projection.lat_to_y((self.projection.min_lat + self.projection.max_lat) / 2)
-        self.camera.offset_x = MAP_WIDTH / 2 - cx * self.camera.zoom
-        self.camera.offset_y = MAP_HEIGHT / 2 - cy * self.camera.zoom
+        # центрируем по физическому размеру при текущем zoom
+        self.camera.offset_x = (MAP_WIDTH - self.projection.phys_w * self.projection.fit * self.camera.zoom) / 2
+        self.camera.offset_y = (MAP_HEIGHT - self.projection.phys_h * self.projection.fit * self.camera.zoom) / 2
 
     def _geo_to_screen(self, lon, lat):
         return self.projection.geo_to_screen(lon, lat, self.camera)

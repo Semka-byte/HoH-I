@@ -485,7 +485,7 @@
       "prerequisites": [
         "attempt_dialogue_with_ni"
       ],
-      "requires_focus_from_ni": "dual_monarchy_proposal",
+      "requires_focus_from_ni": "dualistic_monarchy",
       "effects": {
         "relations_NI": 100,
         "triggers_event": "monika_considers_crown"
