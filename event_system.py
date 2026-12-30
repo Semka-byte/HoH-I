@@ -251,6 +251,19 @@ class EventSystem:
             if self._date_key(event_date) > target_key:
                 continue
 
+            # Проверка страны-триггера
+            trigger_country = event.get('trigger_country')
+            if trigger_country:
+                player_country = str(
+                    getattr(game_state, 'player_country', '') or ''
+                ).upper()
+                observer_mode = getattr(game_state, 'observer_mode', False)
+                # Ивент показывается только если игрок за указанной страной
+                # ИЛИ в режиме наблюдателя
+                if (not observer_mode
+                        and player_country != str(trigger_country).upper()):
+                    continue
+
             self._dispatch_event(event, game_state)
             shown.add(event_id)
             self.shown_events.add(event_id)

@@ -110,14 +110,42 @@ class FocusWindow:
 
     def _is_node_available(self, node):
         """Проверяет, доступен ли фокус"""
+        completed = getattr(self.game_state, 'completed_focuses', set()) or set()
         prereqs = node.get('prerequisites', [])
         for prereq_id in prereqs:
-            if prereq_id not in self.game_state.completed_focuses:
+            if prereq_id not in completed:
+                return False
+
+        # Кросс-ссылка НИ→ЛНР
+        required_focus = node.get('requires_focus_from_ni')
+        if isinstance(required_focus, str) and required_focus:
+            player_country = str(
+                getattr(self.game_state, 'player_country', '') or ''
+            ).strip().upper()
+            if player_country == 'LNR':
+                # Для ЛНР мирный путь открывается после диалога с НИ:
+                # фокусы дерева НИ игроку за ЛНР недоступны.
+                if 'attempt_dialogue_with_ni' not in completed:
+                    return False
+            elif player_country != 'NI' and required_focus not in completed:
                 return False
         return True
 
     def _is_node_completed(self, node):
         return node['id'] in self.game_state.completed_focuses
+
+    def _get_ni_focus_name(self, focus_id: str) -> str:
+        """Возвращает название фокуса НИ по id; если не найдено — сам id."""
+        ni_tree_path = (
+            Path(__file__).resolve().parent
+            / "focus_trees"
+            / "ni_focus_tree.json"
+        )
+        ni_tree = self._load_focus_tree(str(ni_tree_path))
+        for ni_node in ni_tree.get("nodes", []):
+            if ni_node.get("id") == focus_id:
+                return str(ni_node.get("name") or focus_id)
+        return focus_id
 
     # -------------------------------------------------------------------------
     def handle_zoom(self, direction: int, mouse_pos: Optional[Tuple[int, int]] = None) -> None:
@@ -355,6 +383,35 @@ class FocusWindow:
             lock_x = rect.right - max(8, int(round(20 * zoom)))
             lock_y = rect.top + max(2, int(round(5 * zoom)))
             screen.blit(lock_surf, (lock_x, lock_y))
+
+            # Пояснение к блокировке именно из-за required-фокуса НИ
+            # (а не из-за prerequisites). Строку добавляем только к тултипу
+            # наведённого узла и только один раз.
+            completed_focuses = (
+                getattr(self.game_state, "completed_focuses", set()) or set()
+            )
+            prereqs_done = all(
+                prereq_id in completed_focuses
+                for prereq_id in node.get("prerequisites", [])
+            )
+            required_id = node.get("requires_focus_from_ni")
+            player_country = str(
+                getattr(self.game_state, "player_country", "") or ""
+            ).strip().upper()
+            requires_blocked = (
+                isinstance(required_id, str)
+                and bool(required_id)
+                and player_country not in ("NI", "LNR")
+                and required_id not in completed_focuses
+            )
+
+            tooltip_first_line = self.tooltip_text.split("\n", 1)[0]
+            if (prereqs_done and requires_blocked
+                    and tooltip_first_line == node.get("name", "")):
+                prefix = "🔗 Требуется завершить в НИ: "
+                if prefix not in self.tooltip_text:
+                    required_name = self._get_ni_focus_name(required_id)
+                    self.tooltip_text += f"\n{prefix}{required_name}"
 
     # -------------------------------------------------------------------------
     def _draw_tooltip(self, screen):

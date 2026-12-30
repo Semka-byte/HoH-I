@@ -67,6 +67,68 @@ def polygon_to_screen(engine, coords):
     return [engine._geo_to_screen(lon, lat) for lon, lat in coords]
 
 
+def _point_on_segment(lon, lat, x1, y1, x2, y2, eps=1e-12):
+    """Точка лежит на отрезке (включительно, с малым допуском)."""
+    cross = (lon - x1) * (y2 - y1) - (lat - y1) * (x2 - x1)
+    if abs(cross) > eps:
+        return False
+    return (min(x1, x2) - eps <= lon <= max(x1, x2) + eps
+            and min(y1, y2) - eps <= lat <= max(y1, y2) + eps)
+
+
+def point_in_ring(lon, lat, ring):
+    """Ray casting: чётное/нечётное число пересечений луча вправо."""
+    if not ring or len(ring) < 3:
+        return False
+
+    inside = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+
+        # Точка на границе кольца считается принадлежащей ему.
+        if _point_on_segment(lon, lat, xi, yi, xj, yj):
+            return True
+
+        if (yi > lat) != (yj > lat):
+            x_cross = xi + (lat - yi) * (xj - xi) / (yj - yi)
+            if lon < x_cross:
+                inside = not inside
+        j = i
+    return inside
+
+
+def point_in_polygon_rings(lon, lat, rings):
+    """Точка внутри внешнего кольца и вне колец-отверстий."""
+    if not rings:
+        return False
+    if not point_in_ring(lon, lat, rings[0]):
+        return False
+    for hole in rings[1:]:
+        if point_in_ring(lon, lat, hole):
+            return False
+    return True
+
+
+def point_in_province(province, lon, lat):
+    """Проверяет попадание точки в Polygon/MultiPolygon провинции."""
+    geom = getattr(province, 'geometry', None)
+    if not isinstance(geom, dict):
+        return False
+
+    geom_type = geom.get('type', '')
+    coords = geom.get('coordinates', []) or []
+    if geom_type == 'Polygon':
+        return point_in_polygon_rings(lon, lat, coords)
+    if geom_type == 'MultiPolygon':
+        return any(
+            point_in_polygon_rings(lon, lat, polygon)
+            for polygon in coords
+        )
+    return False
+
+
 class Camera:
     def __init__(self, map_width, map_height):
         self.map_width = map_width
@@ -120,9 +182,11 @@ class Projection:
         return (self.max_lat - lat) * self.fit
 
     def geo_to_screen(self, lon, lat, camera):
+        # Возвращаем float без int()-округления: иначе screen_to_geo
+        # перестаёт быть строго обратным преобразованием.
         x = self.lon_to_x(lon) * camera.zoom + camera.offset_x
         y = self.lat_to_y(lat) * camera.zoom + camera.offset_y
-        return int(x), int(y)
+        return x, y
 
     def screen_to_geo(self, px, py, camera):
         lon = ((px - camera.offset_x) / camera.zoom) / (self.lon_scale * self.fit) + self.min_lon
@@ -464,12 +528,17 @@ class MapEngine:
         self.screen.blit(hint, (10, 40))
 
     def _find_province_at(self, px, py):
+        """Возвращает провинцию под экранной точкой (point-in-polygon)."""
         lon, lat = self._screen_to_geo(px, py)
         candidates = []
         for province in self.provinces:
+            # Bbox — только быстрый отсев; попадание проверяем точно
+            # ray casting-тестом по полигону провинции.
             bbox = province.get_bounding_box()
             min_lon, min_lat, max_lon, max_lat = bbox
-            if min_lon <= lon <= max_lon and min_lat <= lat <= max_lat:
+            if not (min_lon <= lon <= max_lon and min_lat <= lat <= max_lat):
+                continue
+            if point_in_province(province, lon, lat):
                 candidates.append(province)
         if not candidates:
             return None

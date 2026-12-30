@@ -2,7 +2,8 @@
 main.py — Точка входа HoH I (пре-бета v0.2).
 
 Сборка всей цепочки:
-GameState -> EventSystem -> MapEngine -> EventWindow + TopBar + FocusWindow.
+GameState -> EventSystem -> MapEngine -> EventWindow + TopBar + FocusWindow
++ CountryWindow.
 Очередь ивентов (pending_events -> active_event) и проверка дат (check_daily)
 полностью находятся в main.py; map_engine отвечает только за карту и ввод.
 """
@@ -143,6 +144,7 @@ def print_banner() -> None:
     print("  History of Homeland I")
     print("  Пре-бета v0.2")
     print(f"  Запуск: {datetime.now().strftime('%d.%m.%Y %H:%M')}")
+    print("  C — меню стран")
     print("  F11 — полноэкранный режим")
     print("=" * 60)
 
@@ -324,6 +326,16 @@ def create_focus_window(game_state, event_system=None):
         "✅ FocusWindow создан "
         f"(дерево: {window.focus_tree.get('tag', '?')})"
     )
+    return window
+
+
+def create_country_window(game_state):
+    """Создаёт CountryWindow — меню стран HoH I."""
+    print("🌍 Инициализация CountryWindow...")
+    from ui_country_window import CountryWindow
+
+    window = CountryWindow(SCREEN_WIDTH, SCREEN_HEIGHT, game_state)
+    print("✅ CountryWindow создан")
     return window
 
 
@@ -561,6 +573,7 @@ def main() -> None:
         map_engine = create_map_engine(music, game_state)
         event_window = create_event_window(game_state, event_system)
         focus_window = create_focus_window(game_state, event_system)
+        country_window = create_country_window(game_state)
         top_bar = TopBar(SCREEN_WIDTH, game_state)
 
         print("🚀 Запуск игрового цикла...")
@@ -568,13 +581,14 @@ def main() -> None:
         print("🎮 Управление:")
         print("   ПРОБЕЛ — следующий ход (+30 дней)")
         print("   F — окно фокусов")
+        print("   C — меню стран")
         print("   ЛКМ — выбрать провинцию")
         print("   ПКМ + тянуть — двигать карту")
         print("   Колёсико — зум")
         print("   M — пауза музыки, N — трек")
         print("   F11 — полноэкранный режим")
         print("   В ивенте: ↑/↓ — выбор варианта, Enter — подтвердить")
-        print("   ESC — закрыть фокусы / выход")
+        print("   ESC — закрыть окна (фокусы / страны) / выход")
         print("=" * 60)
 
         # Начальная проверка: ивент стартовой даты (01.11.2026)
@@ -586,23 +600,36 @@ def main() -> None:
         last_active_event: Optional[Dict[str, Any]] = None
 
         while running:
-            # 1. Обработка ввода: active_event > focus_window > карта
+            # 1. Обработка ввода:
+            # active_event > focus_window > country_window > карта
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
                     break
 
-                # ESC: окно фокусов закрывается; активный ивент не выходит;
+                # ESC: активный ивент не выходит; окна закрываются без выхода;
                 # иначе — выход из игры.
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                    if game_state.active_event is not None:
+                        continue
                     if focus_window.visible:
                         focus_window.visible = False
                         focus_window.tooltip_text = ""
                         continue
-                    if game_state.active_event is not None:
+                    if country_window.visible:
+                        country_window.hide()
                         continue
                     running = False
                     break
+
+                # C переключает меню стран, только если ивент не активен
+                if (event.type == pygame.KEYDOWN
+                        and event.key == pygame.K_c
+                        and game_state.active_event is None):
+                    country_window.toggle()
+                    if country_window.visible:
+                        map_engine.camera.end_drag()
+                    continue
 
                 # F переключает окно фокусов, только если ивент не активен
                 if (event.type == pygame.KEYDOWN
@@ -627,6 +654,8 @@ def main() -> None:
                     event_window.height = actual_h
                     focus_window.width = actual_w
                     focus_window.height = actual_h
+                    country_window.width = actual_w
+                    country_window.height = actual_h
                     # Пересчитать проекцию карты
                     map_engine.screen = screen
                     _sync_map_engine_size(map_engine, actual_w, actual_h)
@@ -647,6 +676,8 @@ def main() -> None:
                     event_window.height = SCREEN_HEIGHT
                     focus_window.width = SCREEN_WIDTH
                     focus_window.height = SCREEN_HEIGHT
+                    country_window.width = SCREEN_WIDTH
+                    country_window.height = SCREEN_HEIGHT
                     map_engine.screen = screen
                     _sync_map_engine_size(map_engine, SCREEN_WIDTH, SCREEN_HEIGHT)
                     map_engine._init_projection()
@@ -696,6 +727,11 @@ def main() -> None:
                                 focus_window.handle_scroll(
                                     'up' if delta > 0 else 'down'
                                 )
+                    continue
+
+                if country_window.visible:
+                    # Пока меню стран открыто, карта не получает ввод
+                    country_window.handle_event(event)
                     continue
 
                 if not map_engine._handle_single_event(event):
@@ -754,7 +790,9 @@ def main() -> None:
             map_engine._draw_info_panel()
             map_engine._draw_tooltip()
 
-            # 7. Окно фокусов поверх карты, затем верхняя панель
+            # 7. Окна поверх карты: страны, затем фокусы, затем верхняя панель
+            if country_window.visible:
+                country_window.draw(map_engine.screen)
             if focus_window.visible:
                 focus_window.draw(map_engine.screen)
             top_bar.draw(map_engine.screen)

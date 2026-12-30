@@ -449,7 +449,7 @@
       "id": "alliance_with_sso",
       "name": "Союз с ССО",
       "desc": "Хан Орды принимает культурное влияние ЛНР. ССО и ЛНР формируют альянс. Орда читает Пушкина, ЛНР получает ресурсы.",
-      "x": 0,
+      "x": 2,
       "y": 14,
       "cost_days": 150,
       "prerequisites": [
@@ -485,7 +485,7 @@
       "prerequisites": [
         "attempt_dialogue_with_ni"
       ],
-      "requires_focus_from_ni": "dualistic_monarchy",
+      "requires_focus_from_ni": "diplomatic_bridge_to_lnr",
       "effects": {
         "relations_NI": 100,
         "triggers_event": "monika_considers_crown"
@@ -524,6 +524,25 @@
         "manpower": 100000,
         "civilian_factory": 5,
         "military_factory": 5
+      }
+    },
+    {
+      "id": "united_empire",
+      "name": "Единая империя",
+      "desc": "Два трона — одна Империя. Литературная революция и технократия соединяются в Литературно-Технократическую Империю. Моника принимает корону не как побеждённая, а как соправительница. Книга и серп теперь вписаны в имперский герб.",
+      "x": 0,
+      "y": 20,
+      "cost_days": 150,
+      "prerequisites": [
+        "two_thrones"
+      ],
+      "effects": {
+        "stability": 25,
+        "prestige": 50,
+        "relations_all": 20,
+        "flags": [
+          "literary_technocratic_empire"
+        ]
       }
     }
   ]
