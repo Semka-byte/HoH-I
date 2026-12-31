@@ -289,10 +289,12 @@ class EventSystem:
             if not event_id or event_id in shown:
                 continue
 
-            trigger_focus = event.get('trigger_focus')
-            if not isinstance(trigger_focus, str):
-                continue
-            if trigger_focus.strip() != focus_id:
+            trig = event.get('trigger_focus')
+            matched = (
+                trig == focus_id
+                or (isinstance(trig, list) and focus_id in trig)
+            )
+            if not matched:
                 continue
 
             self._dispatch_event(event, game_state)

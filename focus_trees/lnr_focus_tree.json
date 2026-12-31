@@ -488,7 +488,7 @@
       "requires_focus_from_ni": "diplomatic_bridge_to_lnr",
       "effects": {
         "relations_NI": 100,
-        "triggers_event": "monika_considers_crown"
+        "triggers_event": "ni_proposal_letter"
       }
     },
     {
@@ -504,7 +504,8 @@
       "effects": {
         "stability": 50,
         "culture": 150,
-        "annexed_by_dual_monarchy": true
+        "annexed_by_dual_monarchy": true,
+        "triggers_event": "monika_considers_crown"
       }
     },
     {

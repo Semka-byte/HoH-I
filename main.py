@@ -666,8 +666,8 @@ def main() -> None:
                     continue
 
                 # Изменение размера окна перетаскиванием края
-                elif event.type == pygame.VIDEORESIZE:
-                    SCREEN_WIDTH, SCREEN_HEIGHT = event.w, event.h
+                elif event.type == pygame.WINDOWRESIZED:
+                    SCREEN_WIDTH, SCREEN_HEIGHT = event.x, event.y
                     screen = pygame.display.set_mode(
                         (SCREEN_WIDTH, SCREEN_HEIGHT), pygame.RESIZABLE
                     )
