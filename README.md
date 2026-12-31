@@ -229,8 +229,8 @@ HoH-I/
 
 ## 📞 Контакты
 
-- GitHub: [Semka-byte](https://github.com/Semka-byte)
-- itch.io: *[после релиза]*
+- **GitHub:** [Semka-byte](https://github.com/Semka-byte)
+- **Скачать v0.4:** [History of Homeland I v0.4](https://github.com/Semka-byte/HoH-I/releases/tag/v0.4)
 
 ## 🎮 Скриншоты
 
