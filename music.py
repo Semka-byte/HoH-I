@@ -39,9 +39,12 @@ class MusicManager:
     def _load_playlist(self):
         """Загружает список треков"""
         tracks = [
-            "balamut_i_obormot.mp3",     # Крош
-            "marafonets.mp3",            # Бараш
-            "zhizn_prohodit.mp3"         # Нюша
+            "balamut_i_obormot.mp3",          # Крош
+            "kuda_ukhodit_staryy_god.mp3",    # Куда уходит Старый год?
+            "marafonets.mp3",                 # Бараш
+            "samaya_pervaya_melodiya.mp3",    # Самая первая мелодия (1-я серия)
+            "vodnye_protsedury.mp3",          # Водные процедуры
+            "zhizn_prohodit.mp3"             # Нюша
         ]
         
         for track in tracks:
